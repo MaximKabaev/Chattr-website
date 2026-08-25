@@ -179,6 +179,14 @@
   background: var(--surface);
 }
 
+/* Three nav links plus the toggles and the CTA need the breathing room back
+   before the mobile menu takes over at 720px. */
+@media (max-width: 980px) {
+  .headerNav {
+    gap: 1.05rem;
+  }
+}
+
 @media (max-width: 720px) {
   .headerInner {
     padding: 0 1.25rem;

@@ -367,6 +367,35 @@ export default async function Home({
           </div>
         </section>
 
+        {/* Comparisons and the blog were reachable only from the footer, which
+            is where discovery went to die. */}
+        <section className={styles.reading}>
+          <div className={styles.readingInner}>
+            <span className={styles.featuresEyebrow}>{t.reading.eyebrow}</span>
+            <h2 className={styles.sectionTitle}>
+              {t.reading.title}{" "}
+              <span className={styles.sectionTitleAccent}>{t.reading.titleAccent}</span>
+            </h2>
+            <div className={styles.readingGrid}>
+              <Link
+                href={localizedPath(locale, "/compare")}
+                className={styles.readingCard}
+              >
+                <h3 className={styles.readingCardTitle}>{t.reading.compareTitle}</h3>
+                <p className={styles.readingCardDesc}>{t.reading.compareDesc}</p>
+                <span className={styles.readingCardCta}>
+                  {t.reading.compareCta} &rarr;
+                </span>
+              </Link>
+              <Link href={localizedPath(locale, "/blog")} className={styles.readingCard}>
+                <h3 className={styles.readingCardTitle}>{t.reading.blogTitle}</h3>
+                <p className={styles.readingCardDesc}>{t.reading.blogDesc}</p>
+                <span className={styles.readingCardCta}>{t.reading.blogCta} &rarr;</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+
       </main>
 
       {/* Footer */}
@@ -427,6 +456,12 @@ export default async function Home({
               </Link>
               <Link href={localizedPath(locale, "/compare")} className={styles.footerLink}>
                 {dict.footer.compare}
+              </Link>
+              <Link href={localizedPath(locale, "/blog")} className={styles.footerLink}>
+                {dict.footer.blog}
+              </Link>
+              <Link href={localizedPath(locale, "/support")} className={styles.footerLink}>
+                {dict.footer.support}
               </Link>
               <a href={APP_STORE_URL} className={styles.footerLink}>
                 App Store

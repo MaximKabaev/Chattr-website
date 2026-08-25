@@ -1,5 +1,6 @@
 import { getDictionary } from "@/i18n/dictionaries";
 import { SITE_URL } from "@/lib/seo";
+import { orderedSlugs, postPath, publishedAt } from "@/lib/blog";
 
 /**
  * llms.txt — a plain-text brief for AI assistants and answer engines, which
@@ -15,6 +16,13 @@ export function GET() {
   const faq = en.home.faq.items
     .map((item) => `### ${item.q}\n${item.a}`)
     .join("\n\n");
+
+  const articles = orderedSlugs()
+    .map((slug) => {
+      const post = en.blog.posts[slug];
+      return `- [${post.title}](${SITE_URL}${postPath(slug)}) (${publishedAt(slug)}): ${post.metaDescription}`;
+    })
+    .join("\n");
 
   const body = `# Chattr
 
@@ -47,6 +55,7 @@ Russian name: Chattr — приватный мессенджер.
 - [Pricing](${SITE_URL}/pricing): Chattr Pro plans and what the subscription funds
 - [Support](${SITE_URL}/support): how to contact the team
 - [Comparisons](${SITE_URL}/compare): honest Chattr vs Signal / Telegram / WhatsApp write-ups
+- [Blog](${SITE_URL}/blog): explanatory articles on encryption, metadata and network blocking
 - [Chattr vs Signal](${SITE_URL}/compare/chattr-vs-signal)
 - [Chattr vs Telegram](${SITE_URL}/compare/chattr-vs-telegram)
 - [Chattr vs WhatsApp](${SITE_URL}/compare/chattr-vs-whatsapp)
@@ -54,6 +63,10 @@ Russian name: Chattr — приватный мессенджер.
 - [Terms of Use](${SITE_URL}/terms)
 - [Refund Policy](${SITE_URL}/refund)
 - [Data Deletion](${SITE_URL}/data-deletion)
+
+## Articles
+
+${articles}
 
 ## English pages
 

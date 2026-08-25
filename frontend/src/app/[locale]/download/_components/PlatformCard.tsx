@@ -1,9 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import styles from "../download.module.css";
-
-type Platform = "windows" | "macArm64" | "macIntel";
+import { useDetectedPlatform, type Platform } from "./detectPlatform";
 
 interface CardLabels {
   recommended: string;
@@ -28,24 +26,6 @@ interface Props {
   labels: CardLabels;
 }
 
-function detectPlatform(): Platform | null {
-  if (typeof navigator === "undefined") return null;
-  const ua = navigator.userAgent;
-  const platform =
-    // navigator.userAgentData is the modern API but isn't on Safari yet
-    (navigator as unknown as { userAgentData?: { platform?: string } })
-      .userAgentData?.platform ?? "";
-
-  if (/Mac/i.test(platform) || /Macintosh|Mac OS X/i.test(ua)) {
-    // Apple Silicon detection from the browser is unreliable: navigator.platform
-    // reports "MacIntel" even on M1+. We default to arm64 since most new Macs
-    // are Apple Silicon — Intel users can still pick the other card.
-    return "macArm64";
-  }
-  if (/Win/i.test(platform) || /Windows/i.test(ua)) return "windows";
-  return null;
-}
-
 export default function PlatformCard({
   platform,
   title,
@@ -56,13 +36,10 @@ export default function PlatformCard({
   icon,
   labels,
 }: Props) {
-  const [detected, setDetected] = useState<Platform | null>(null);
-  useEffect(() => {
-    setDetected(detectPlatform());
-  }, []);
-
-  const recommended = detected === platform;
+  const detected = useDetectedPlatform();
   const available = !!href;
+  // Never badge a card the visitor can't actually download.
+  const recommended = detected === platform && available;
 
   return (
     <a

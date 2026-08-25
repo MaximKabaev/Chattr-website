@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { defaultLocale, locales, localizedPath, type Locale } from "@/i18n/config";
 import { COMPARISON_KEYS, pathFor } from "@/lib/compare";
+import { POST_SLUGS, postPath } from "@/lib/blog";
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "https://chattr-app.com";
@@ -22,6 +23,8 @@ export function indexablePaths(): string[] {
     "/download/macos",
     "/compare",
     ...COMPARISON_KEYS.map(pathFor),
+    "/blog",
+    ...POST_SLUGS.map(postPath),
     "/privacy",
     "/terms",
     "/refund",

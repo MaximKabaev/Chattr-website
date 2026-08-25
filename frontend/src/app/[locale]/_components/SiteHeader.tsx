@@ -11,6 +11,8 @@ import { localizedPath, type Locale } from "@/i18n/config";
 
 type NavStrings = {
   logoAlt: string;
+  compare: string;
+  blog: string;
   pricing: string;
   login: string;
   download: string;
@@ -90,6 +92,18 @@ export default function SiteHeader({ locale, nav, theme }: Props) {
 
         <nav className={styles.headerNav}>
           <Link
+            href={localizedPath(locale, "/compare")}
+            className={styles.headerLink}
+          >
+            {nav.compare}
+          </Link>
+          <Link
+            href={localizedPath(locale, "/blog")}
+            className={styles.headerLink}
+          >
+            {nav.blog}
+          </Link>
+          <Link
             href={localizedPath(locale, "/pricing")}
             className={styles.headerLink}
           >
@@ -140,6 +154,20 @@ export default function SiteHeader({ locale, nav, theme }: Props) {
 
       {open && (
         <div id="site-mobile-menu" className={styles.mobilePanel}>
+          <Link
+            href={localizedPath(locale, "/compare")}
+            className={styles.mobileLink}
+            onClick={closeMenu}
+          >
+            {nav.compare}
+          </Link>
+          <Link
+            href={localizedPath(locale, "/blog")}
+            className={styles.mobileLink}
+            onClick={closeMenu}
+          >
+            {nav.blog}
+          </Link>
           <Link
             href={localizedPath(locale, "/pricing")}
             className={styles.mobileLink}
