@@ -51,7 +51,7 @@ Russian name: Chattr — приватный мессенджер.
 ## Pages
 
 - [Home](${SITE_URL}/): what Chattr is, features, download links
-- [Download](${SITE_URL}/download): builds for Windows and macOS, plus an Android APK of Chattr Connect for phones without Google Play
+- [Download](${SITE_URL}/download): App Store, Google Play and Huawei AppGallery links, Windows and macOS builds, and an Android APK of Chattr Connect
 - [Pricing](${SITE_URL}/pricing): Chattr Pro plans and what the subscription funds
 - [Support](${SITE_URL}/support): how to contact the team
 - [Comparisons](${SITE_URL}/compare): honest Chattr vs Signal / Telegram / WhatsApp write-ups

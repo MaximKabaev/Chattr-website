@@ -43,6 +43,7 @@
       "tagline": "Chattr is a messenger built for people who value their privacy. No ads, no selling your data, no trackers. Just dependable conversation.",
       "appStore": "Download on the App Store",
       "googlePlay": "Get it on Google Play",
+      "appGallery": "Explore it on AppGallery",
       "alsoFor": "Also for:"
     },
     "preview": {
@@ -324,13 +325,13 @@
     "noteRefundLink": "Refund Policy"
   },
   "download": {
-    "metaTitle": "Download Chattr · For Windows, macOS and Android",
-    "metaDescription": "Download Chattr — a private VPN client for Windows, macOS and Android. Secure connection, plus an APK for phones without Google Play.",
+    "metaTitle": "Download Chattr · iPhone, Android, Mac and Windows",
+    "metaDescription": "Download Chattr for iPhone, Android, Huawei, Mac and Windows: App Store, Google Play, AppGallery and desktop installers.",
     "platformMetaTitle": "Download Chattr for {platform}",
-    "platformMetaDescription": "Download Chattr for {platform} with automatic updates.",
-    "titleBefore": "Chattr for",
-    "titleAccent": "all your devices",
-    "tagline": "Chattr for Windows, macOS and Android. Secure connection. Automatic updates on desktop.",
+    "platformMetaDescription": "Download Chattr for {platform}.",
+    "titleBefore": "Download",
+    "titleAccent": "Chattr",
+    "tagline": "For iPhone, Android, Mac and Windows.",
     "versionPrefix": "Version",
     "macSubtitle": "Apple Silicon (M1, M2, M3, M4)",
     "macIntelSubtitle": "Intel",
@@ -338,7 +339,7 @@
     "requirementsTitle": "System requirements",
     "macReq": "macOS 11 Big Sur or newer. Apple Silicon or Intel.",
     "windowsReq": "Windows 10 (64-bit) or newer. The installer will request administrator rights.",
-    "fineprint": "The desktop app updates automatically in the background — the update is applied on restart. The Android APK doesn't update itself: download new versions from this page.",
+    "fineprint": "The desktop app updates automatically in the background — the update is applied on restart.",
     "footerPrivacy": "Privacy",
     "footerTerms": "Terms",
     "footerSupport": "Support",
@@ -346,8 +347,9 @@
     "cardSoon": "Soon",
     "cardDownload": "Download",
     "cardUnavailable": "Unavailable",
-    "androidSubtitle": "8.0 or newer · APK without Google Play",
-    "androidReq": "Android 8.0 or newer. Works on Huawei and Honor phones without Google Play. After downloading, open the file and allow installs from this source. If your phone has Google Play, install Chattr Connect from there instead so it updates automatically."
+    "mobileTitle": "Phone",
+    "desktopTitle": "Computer",
+    "apkLabel": "Chattr Connect for Android — APK"
   },
   "account": {
     "backLink": "Back to home",

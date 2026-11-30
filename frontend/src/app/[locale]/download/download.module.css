@@ -179,6 +179,83 @@
   max-width: 520px;
 }
 
+/* ===== Section headings ===== */
+.sectionTitle {
+  max-width: 1180px;
+  margin: 0 auto 1.25rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+/* ===== Mobile stores ===== */
+.mobile {
+  padding: 1rem 2rem 2rem;
+}
+
+.sectionInner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.storeRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.storeButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 190px;
+  justify-content: center;
+  padding: 0.95rem 1.5rem;
+  border-radius: 14px;
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.storeButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1), 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.apkLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.apkLink:hover {
+  color: var(--foreground);
+}
+
+.apkLink svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.apkMeta {
+  font-variant-numeric: tabular-nums;
+}
+
 /* ===== Platform cards ===== */
 .platforms {
   padding: 2rem 2rem 3rem;
@@ -188,14 +265,8 @@
   max-width: 1180px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
-}
-
-@media (max-width: 1100px) {
-  .platformsInner {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 .platformCard {
@@ -323,7 +394,7 @@
 
 .requirementsGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr 1fr;
   gap: 1rem;
 }
 
@@ -409,6 +480,16 @@
   }
   .platformsInner {
     grid-template-columns: 1fr;
+  }
+  .mobile {
+    padding: 0.5rem 1.25rem 1.5rem;
+  }
+  .storeButton {
+    width: 100%;
+  }
+  .storeRow {
+    width: 100%;
+    flex-direction: column;
   }
   .requirements {
     padding: 2rem 1.25rem 3rem;

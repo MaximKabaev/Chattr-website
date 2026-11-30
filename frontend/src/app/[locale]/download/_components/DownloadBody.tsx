@@ -5,6 +5,13 @@ import {
   type DesktopRelease,
 } from "@/lib/desktopRelease";
 import type { AndroidAsset } from "@/lib/androidRelease";
+import {
+  APP_STORE_URL,
+  PLAY_STORE_URL,
+  APPGALLERY_URL,
+  PlayGlyph,
+  AppGalleryGlyph,
+} from "@/lib/stores";
 import styles from "../download.module.css";
 import { localizedPath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -87,7 +94,7 @@ export default function DownloadBody({ release, android, locale, t }: Props) {
   // Route clicks through the server-side redirector so downloads can be counted
   // (anonymous PostHog event, no browser tracking) — see /api/download/[platform].
   const downloadHref = (
-    platform: "windows" | "macArm64" | "macIntel" | "android",
+    platform: "windows" | "macArm64" | "macIntel",
     asset: { url: string } | undefined | null,
   ) => (asset ? `/api/download/${platform}` : null);
 
@@ -104,7 +111,40 @@ export default function DownloadBody({ release, android, locale, t }: Props) {
           </div>
         </section>
 
+        <section className={styles.mobile}>
+          <div className={styles.sectionInner}>
+            <h2 className={styles.sectionTitle}>{t.mobileTitle}</h2>
+            <div className={styles.storeRow}>
+              <a href={APP_STORE_URL} className={styles.storeButton}>
+                <AppleGlyph />
+                <span>App Store</span>
+              </a>
+              <a href={PLAY_STORE_URL} className={styles.storeButton}>
+                <PlayGlyph />
+                <span>Google Play</span>
+              </a>
+              <a href={APPGALLERY_URL} className={styles.storeButton}>
+                <AppGalleryGlyph />
+                <span>AppGallery</span>
+              </a>
+            </div>
+            {android && (
+              <a href="/api/download/android" className={styles.apkLink}>
+                <AndroidGlyph />
+                <span>
+                  {t.apkLabel}
+                  <span className={styles.apkMeta}>
+                    {" · "}
+                    {androidMeta} · {androidSize}
+                  </span>
+                </span>
+              </a>
+            )}
+          </div>
+        </section>
+
         <section className={styles.platforms}>
+          <h2 className={styles.sectionTitle}>{t.desktopTitle}</h2>
           <div className={styles.platformsInner}>
             <PlatformCard
               platform="macArm64"
@@ -136,16 +176,6 @@ export default function DownloadBody({ release, android, locale, t }: Props) {
               icon={<WindowsGlyph />}
               labels={cardLabels}
             />
-            <PlatformCard
-              platform="android"
-              title="Android"
-              subtitle={t.androidSubtitle}
-              size={androidSize}
-              versionMeta={androidMeta}
-              href={downloadHref("android", android)}
-              icon={<AndroidGlyph />}
-              labels={cardLabels}
-            />
           </div>
         </section>
 
@@ -166,13 +196,6 @@ export default function DownloadBody({ release, android, locale, t }: Props) {
                   <strong>Windows</strong>
                 </div>
                 <p>{t.windowsReq}</p>
-              </div>
-              <div className={styles.requirementCard}>
-                <div className={styles.requirementHead}>
-                  <AndroidGlyph />
-                  <strong>Android</strong>
-                </div>
-                <p>{t.androidReq}</p>
               </div>
             </div>
             <p className={styles.fineprint}>{t.fineprint}</p>
