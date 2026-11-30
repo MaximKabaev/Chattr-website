@@ -324,13 +324,13 @@
     "noteRefundLink": "Политика возврата"
   },
   "download": {
-    "metaTitle": "Скачать Chattr · Для Windows и macOS",
-    "metaDescription": "Скачайте Chattr — приватный VPN-клиент для Windows и macOS. Автоматические обновления, защищённое подключение.",
+    "metaTitle": "Скачать Chattr · Для Windows, macOS и Android",
+    "metaDescription": "Скачайте Chattr — приватный VPN-клиент для Windows, macOS и Android. Защищённое подключение, APK для телефонов без Google Play.",
     "platformMetaTitle": "Скачать Chattr для {platform}",
     "platformMetaDescription": "Скачайте Chattr для {platform} с автоматическими обновлениями.",
     "titleBefore": "Chattr для",
-    "titleAccent": "рабочего стола",
-    "tagline": "Chattr для Windows и macOS. Защищённое подключение. Автоматические обновления.",
+    "titleAccent": "ваших устройств",
+    "tagline": "Chattr для Windows, macOS и Android. Защищённое подключение. Автоматические обновления на компьютере.",
     "versionPrefix": "Версия",
     "macSubtitle": "Apple Silicon (M1, M2, M3, M4)",
     "macIntelSubtitle": "Intel",
@@ -338,14 +338,16 @@
     "requirementsTitle": "Системные требования",
     "macReq": "macOS 11 Big Sur или новее. Apple Silicon или Intel.",
     "windowsReq": "Windows 10 (64-bit) или новее. Установщик запросит права администратора.",
-    "fineprint": "Приложение обновляется автоматически в фоне. После выхода новой версии вам не придётся скачивать установщик заново — обновление применится при перезапуске.",
+    "fineprint": "Приложение для компьютера обновляется автоматически в фоне — обновление применится при перезапуске. APK для Android не обновляется сам: новые версии скачивайте с этой страницы.",
     "footerPrivacy": "Конфиденциальность",
     "footerTerms": "Условия",
     "footerSupport": "Поддержка",
     "cardRecommended": "Рекомендуется",
     "cardSoon": "Скоро",
     "cardDownload": "Скачать",
-    "cardUnavailable": "Недоступно"
+    "cardUnavailable": "Недоступно",
+    "androidSubtitle": "8.0 или новее · APK без Google Play",
+    "androidReq": "Android 8.0 или новее. Подходит для Huawei и Honor без Google Play. После загрузки откройте файл и разрешите установку из этого источника. Если на телефоне есть Google Play, лучше установить Chattr Connect оттуда: так приложение будет обновляться само."
   },
   "account": {
     "backLink": "На главную",

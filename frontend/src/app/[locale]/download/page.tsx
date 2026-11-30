@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import DownloadBody from "./_components/DownloadBody";
 import { getDesktopRelease } from "@/lib/desktopRelease";
+import { getAndroidRelease } from "@/lib/androidRelease";
 import { getDictionary } from "@/i18n/dictionaries";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { alternatesFor } from "@/lib/seo";
@@ -24,6 +25,16 @@ export default async function DownloadPage({ params }: Props) {
   const { locale: raw } = await params;
   const locale = isLocale(raw) ? raw : defaultLocale;
   const dict = getDictionary(locale);
-  const release = await getDesktopRelease();
-  return <DownloadBody release={release} locale={locale} t={dict.download} />;
+  const [release, android] = await Promise.all([
+    getDesktopRelease(),
+    getAndroidRelease(),
+  ]);
+  return (
+    <DownloadBody
+      release={release}
+      android={android}
+      locale={locale}
+      t={dict.download}
+    />
+  );
 }

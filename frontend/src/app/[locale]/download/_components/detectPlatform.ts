@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-export type Platform = "windows" | "macArm64" | "macIntel";
+export type Platform = "windows" | "macArm64" | "macIntel" | "android";
 
 interface UserAgentData {
   platform?: string;
@@ -61,6 +61,8 @@ async function detect(): Promise<Platform | null> {
   const ua = navigator.userAgent;
   const platform = userAgentData()?.platform ?? "";
 
+  // Before the desktop checks: Android UAs can mention "Linux" but never Win/Mac.
+  if (/Android/i.test(platform) || /Android/i.test(ua)) return "android";
   if (/Win/i.test(platform) || /Windows/i.test(ua)) return "windows";
 
   // navigator.platform reports "MacIntel" even on Apple Silicon, so it can only

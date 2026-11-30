@@ -324,13 +324,13 @@
     "noteRefundLink": "Refund Policy"
   },
   "download": {
-    "metaTitle": "Download Chattr · For Windows and macOS",
-    "metaDescription": "Download Chattr — a private VPN client for Windows and macOS. Automatic updates, secure connection.",
+    "metaTitle": "Download Chattr · For Windows, macOS and Android",
+    "metaDescription": "Download Chattr — a private VPN client for Windows, macOS and Android. Secure connection, plus an APK for phones without Google Play.",
     "platformMetaTitle": "Download Chattr for {platform}",
     "platformMetaDescription": "Download Chattr for {platform} with automatic updates.",
-    "titleBefore": "Chattr for the",
-    "titleAccent": "desktop",
-    "tagline": "Chattr for Windows and macOS. Secure connection. Automatic updates.",
+    "titleBefore": "Chattr for",
+    "titleAccent": "all your devices",
+    "tagline": "Chattr for Windows, macOS and Android. Secure connection. Automatic updates on desktop.",
     "versionPrefix": "Version",
     "macSubtitle": "Apple Silicon (M1, M2, M3, M4)",
     "macIntelSubtitle": "Intel",
@@ -338,14 +338,16 @@
     "requirementsTitle": "System requirements",
     "macReq": "macOS 11 Big Sur or newer. Apple Silicon or Intel.",
     "windowsReq": "Windows 10 (64-bit) or newer. The installer will request administrator rights.",
-    "fineprint": "The app updates automatically in the background. When a new version is released, you won't need to download the installer again — the update is applied on restart.",
+    "fineprint": "The desktop app updates automatically in the background — the update is applied on restart. The Android APK doesn't update itself: download new versions from this page.",
     "footerPrivacy": "Privacy",
     "footerTerms": "Terms",
     "footerSupport": "Support",
     "cardRecommended": "Recommended",
     "cardSoon": "Soon",
     "cardDownload": "Download",
-    "cardUnavailable": "Unavailable"
+    "cardUnavailable": "Unavailable",
+    "androidSubtitle": "8.0 or newer · APK without Google Play",
+    "androidReq": "Android 8.0 or newer. Works on Huawei and Honor phones without Google Play. After downloading, open the file and allow installs from this source. If your phone has Google Play, install Chattr Connect from there instead so it updates automatically."
   },
   "account": {
     "backLink": "Back to home",

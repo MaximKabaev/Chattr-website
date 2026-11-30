@@ -4,12 +4,14 @@ import {
   formatBytes,
   type DesktopRelease,
 } from "@/lib/desktopRelease";
+import type { AndroidAsset } from "@/lib/androidRelease";
 import styles from "../download.module.css";
 import { localizedPath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
 interface Props {
   release: DesktopRelease | null;
+  android: AndroidAsset | null;
   locale: Locale;
   t: Dictionary["download"];
 }
@@ -43,7 +45,15 @@ function WindowsGlyph() {
   );
 }
 
-export default function DownloadBody({ release, locale, t }: Props) {
+function AndroidGlyph() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22" aria-hidden="true">
+      <path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.14-.52.38.38 0 0 0-.52.14l-1.86 3.22a11.5 11.5 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.52-.14.38.38 0 0 0-.14.52L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z" />
+    </svg>
+  );
+}
+
+export default function DownloadBody({ release, android, locale, t }: Props) {
   const intlLocale = locale === "en" ? "en-US" : "ru-RU";
 
   const cardLabels = {
@@ -68,6 +78,8 @@ export default function DownloadBody({ release, locale, t }: Props) {
       ? `${t.versionPrefix} ${entry.version}${entry.releasedAt ? ` · ${formatDate(entry.releasedAt, intlLocale)}` : ""}`
       : null;
 
+  const androidSize = android ? formatBytes(android.sizeBytes) : "—";
+  const androidMeta = versionMeta(android);
   const winMeta = versionMeta(release?.windows);
   const macArmMeta = versionMeta(release?.macArm64);
   const macIntelMeta = versionMeta(release?.macIntel);
@@ -75,7 +87,7 @@ export default function DownloadBody({ release, locale, t }: Props) {
   // Route clicks through the server-side redirector so downloads can be counted
   // (anonymous PostHog event, no browser tracking) — see /api/download/[platform].
   const downloadHref = (
-    platform: "windows" | "macArm64" | "macIntel",
+    platform: "windows" | "macArm64" | "macIntel" | "android",
     asset: { url: string } | undefined | null,
   ) => (asset ? `/api/download/${platform}` : null);
 
@@ -124,6 +136,16 @@ export default function DownloadBody({ release, locale, t }: Props) {
               icon={<WindowsGlyph />}
               labels={cardLabels}
             />
+            <PlatformCard
+              platform="android"
+              title="Android"
+              subtitle={t.androidSubtitle}
+              size={androidSize}
+              versionMeta={androidMeta}
+              href={downloadHref("android", android)}
+              icon={<AndroidGlyph />}
+              labels={cardLabels}
+            />
           </div>
         </section>
 
@@ -144,6 +166,13 @@ export default function DownloadBody({ release, locale, t }: Props) {
                   <strong>Windows</strong>
                 </div>
                 <p>{t.windowsReq}</p>
+              </div>
+              <div className={styles.requirementCard}>
+                <div className={styles.requirementHead}>
+                  <AndroidGlyph />
+                  <strong>Android</strong>
+                </div>
+                <p>{t.androidReq}</p>
               </div>
             </div>
             <p className={styles.fineprint}>{t.fineprint}</p>

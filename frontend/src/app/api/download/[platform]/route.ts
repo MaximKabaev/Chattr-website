@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getDesktopRelease, type DesktopRelease } from "@/lib/desktopRelease";
+import { getAndroidRelease } from "@/lib/androidRelease";
 import { captureAnonymous } from "@/lib/analytics";
 
 /**
@@ -10,11 +11,11 @@ import { captureAnonymous } from "@/lib/analytics";
  * Lives under /api so the i18n middleware leaves it alone (see middleware.ts).
  */
 
-type PlatformKey = keyof DesktopRelease; // "windows" | "macArm64" | "macIntel"
-const VALID: PlatformKey[] = ["windows", "macArm64", "macIntel"];
+type DesktopKey = keyof DesktopRelease; // "windows" | "macArm64" | "macIntel"
+const DESKTOP: DesktopKey[] = ["windows", "macArm64", "macIntel"];
 
-function isPlatformKey(value: string): value is PlatformKey {
-  return (VALID as string[]).includes(value);
+function isDesktopKey(value: string): value is DesktopKey {
+  return (DESKTOP as string[]).includes(value);
 }
 
 export async function GET(
@@ -23,19 +24,29 @@ export async function GET(
 ) {
   const { platform } = await params;
   const origin = request.nextUrl.origin;
+  const fallback = NextResponse.redirect(new URL("/download", origin));
 
-  if (!isPlatformKey(platform)) {
-    return NextResponse.redirect(new URL("/download", origin));
+  if (platform === "android") {
+    const apk = await getAndroidRelease();
+    if (!apk) return fallback;
+    await captureAnonymous("android_apk_download", {
+      platform,
+      version: apk.version,
+      versionCode: apk.versionCode,
+      filename: apk.filename,
+      os: "android",
+    });
+    return NextResponse.redirect(apk.url);
   }
+
+  if (!isDesktopKey(platform)) return fallback;
 
   const release = await getDesktopRelease();
   const asset = release?.[platform] ?? null;
 
   // Feed unreachable or this platform not built yet — send the user back to the
   // download page rather than 404-ing them.
-  if (!asset) {
-    return NextResponse.redirect(new URL("/download", origin));
-  }
+  if (!asset) return fallback;
 
   await captureAnonymous("desktop_download", {
     platform,
