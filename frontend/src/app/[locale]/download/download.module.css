@@ -349,11 +349,6 @@
   color: var(--foreground);
 }
 
-.platformCardRecommended .platformIcon {
-  background: rgba(92, 184, 57, 0.12);
-  color: var(--green-500);
-}
-
 .platformText {
   flex: 1;
 }
