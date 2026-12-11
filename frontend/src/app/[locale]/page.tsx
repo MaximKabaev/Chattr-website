@@ -12,6 +12,7 @@ import {
   PLAY_STORE_URL,
   APPGALLERY_URL,
   AppleGlyph,
+  MacOSGlyph,
   PlayGlyph,
   AppGalleryGlyph,
 } from "@/lib/stores";
@@ -211,18 +212,7 @@ export default async function Home({
                     <AppGalleryGlyph />
                   </a>
                   <a href={macDownloadUrl} aria-label="macOS" title="macOS">
-                    <svg
-                      width="23"
-                      height="23"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      strokeWidth="1.9"
-                      fill="none"
-                      strokeLinecap="round"
-                    >
-                      <rect x="2" y="4" width="20" height="14" rx="2" />
-                      <path d="M12 18v3m-4 0h8" />
-                    </svg>
+                    <MacOSGlyph size={30} />
                   </a>
                   <a
                     href={windowsDownloadUrl}
@@ -361,8 +351,6 @@ export default async function Home({
           </div>
         </section>
 
-        {/* Comparisons and the blog were reachable only from the footer, which
-            is where discovery went to die. */}
         <section className={styles.reading}>
           <div className={styles.readingInner}>
             <span className={styles.featuresEyebrow}>{t.reading.eyebrow}</span>
@@ -373,20 +361,6 @@ export default async function Home({
               </span>
             </h2>
             <div className={styles.readingGrid}>
-              <Link
-                href={localizedPath(locale, "/compare")}
-                className={styles.readingCard}
-              >
-                <h3 className={styles.readingCardTitle}>
-                  {t.reading.compareTitle}
-                </h3>
-                <p className={styles.readingCardDesc}>
-                  {t.reading.compareDesc}
-                </p>
-                <span className={styles.readingCardCta}>
-                  {t.reading.compareCta} &rarr;
-                </span>
-              </Link>
               <Link
                 href={localizedPath(locale, "/blog")}
                 className={styles.readingCard}
@@ -422,7 +396,7 @@ export default async function Home({
                 AppGallery
               </a>
               <a href={macDownloadUrl} className={styles.pillCta}>
-                <AppleGlyph />
+                <MacOSGlyph />
                 Mac
               </a>
               <a href={windowsDownloadUrl} className={styles.pillCta}>
@@ -533,12 +507,6 @@ export default async function Home({
                 className={styles.footerLink}
               >
                 {dict.footer.account}
-              </Link>
-              <Link
-                href={localizedPath(locale, "/compare")}
-                className={styles.footerLink}
-              >
-                {dict.footer.compare}
               </Link>
               <Link
                 href={localizedPath(locale, "/blog")}

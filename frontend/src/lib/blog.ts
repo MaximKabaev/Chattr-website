@@ -1,10 +1,9 @@
 /**
- * Blog posts. Like the comparison pages, the slug is the same in every locale
+ * Blog posts. The slug is the same in every locale
  * and the copy lives in the i18n dictionaries, so a post can never exist in
  * Russian but silently 404 its English translation.
  */
 export const POST_SLUGS = [
-  "how-to-choose-private-messenger",
   "messenger-blocked-what-to-do",
   "messaging-metadata-explained",
   "what-end-to-end-encryption-protects",
@@ -14,7 +13,6 @@ export type PostSlug = (typeof POST_SLUGS)[number];
 
 /** Publication dates, ISO. Used for ordering, display and Article JSON-LD. */
 const PUBLISHED: Record<PostSlug, string> = {
-  "how-to-choose-private-messenger": "2026-08-12",
   "messenger-blocked-what-to-do": "2026-07-28",
   "messaging-metadata-explained": "2026-07-09",
   "what-end-to-end-encryption-protects": "2026-06-18",

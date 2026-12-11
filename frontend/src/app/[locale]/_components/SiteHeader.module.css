@@ -192,7 +192,7 @@
   background: var(--surface);
 }
 
-/* Three nav links plus the toggles and the CTA need the breathing room back
+/* Two nav links plus the toggles and the CTA need the breathing room back
    before the mobile menu takes over at 850px. */
 @media (max-width: 980px) {
   .headerNav {
@@ -230,7 +230,7 @@
   -webkit-backdrop-filter: none;
   border-color: transparent;
 }
-.headerNav > :nth-child(3) {
+.headerNav > :nth-child(2) {
   margin-right: auto;
 }
 .headerNav {
@@ -263,8 +263,9 @@
   .headerInner {
     padding: 0 5vw;
   }
-  .logoGroup svg {
+  .headerIcon {
     width: 34px;
+    height: 34px;
   }
   .logoText {
     font-size: 1.35rem;

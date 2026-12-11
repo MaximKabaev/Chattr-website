@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { defaultLocale, locales, localizedPath, type Locale } from "@/i18n/config";
-import { COMPARISON_KEYS, pathFor } from "@/lib/compare";
 import { POST_SLUGS, postPath } from "@/lib/blog";
 
 export const SITE_URL =
@@ -8,11 +7,6 @@ export const SITE_URL =
 
 /**
  * Public routes that should be crawled and listed in the sitemap.
- *
- * Deliberately a function rather than a top-level array: spreading the imported
- * COMPARISON_KEYS at module-evaluation time races with Turbopack's dev chunk
- * initialisation and throws "COMPARISON_KEYS is not defined". Calling it from
- * sitemap() defers the read until the module graph is fully initialised.
  */
 export function indexablePaths(): string[] {
   return [
@@ -21,8 +15,6 @@ export function indexablePaths(): string[] {
     "/download",
     "/download/windows",
     "/download/macos",
-    "/compare",
-    ...COMPARISON_KEYS.map(pathFor),
     "/blog",
     ...POST_SLUGS.map(postPath),
     "/privacy",

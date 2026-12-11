@@ -9,6 +9,7 @@ import {
   APP_STORE_URL,
   PLAY_STORE_URL,
   APPGALLERY_URL,
+  MacOSGlyph,
   PlayGlyph,
   AppGalleryGlyph,
 } from "@/lib/stores";
@@ -111,6 +112,42 @@ export default function DownloadBody({ release, android, locale, t }: Props) {
           </div>
         </section>
 
+        <section className={styles.platforms}>
+          <h2 className={styles.sectionTitle}>{t.desktopTitle}</h2>
+          <div className={styles.platformsInner}>
+            <PlatformCard
+              platform="macArm64"
+              title="macOS"
+              subtitle={t.macSubtitle}
+              size={macArmSize}
+              versionMeta={macArmMeta}
+              href={downloadHref("macArm64", release?.macArm64)}
+              icon={<MacOSGlyph />}
+              labels={cardLabels}
+            />
+            <PlatformCard
+              platform="macIntel"
+              title="macOS"
+              subtitle={t.macIntelSubtitle}
+              size={macIntelSize}
+              versionMeta={macIntelMeta}
+              href={downloadHref("macIntel", release?.macIntel)}
+              icon={<MacOSGlyph />}
+              labels={cardLabels}
+            />
+            <PlatformCard
+              platform="windows"
+              title="Windows"
+              subtitle={t.windowsSubtitle}
+              size={winSize}
+              versionMeta={winMeta}
+              href={downloadHref("windows", release?.windows)}
+              icon={<WindowsGlyph />}
+              labels={cardLabels}
+            />
+          </div>
+        </section>
+
         <section className={styles.mobile}>
           <div className={styles.sectionInner}>
             <h2 className={styles.sectionTitle}>{t.mobileTitle}</h2>
@@ -143,49 +180,13 @@ export default function DownloadBody({ release, android, locale, t }: Props) {
           </div>
         </section>
 
-        <section className={styles.platforms}>
-          <h2 className={styles.sectionTitle}>{t.desktopTitle}</h2>
-          <div className={styles.platformsInner}>
-            <PlatformCard
-              platform="macArm64"
-              title="macOS"
-              subtitle={t.macSubtitle}
-              size={macArmSize}
-              versionMeta={macArmMeta}
-              href={downloadHref("macArm64", release?.macArm64)}
-              icon={<AppleGlyph />}
-              labels={cardLabels}
-            />
-            <PlatformCard
-              platform="macIntel"
-              title="macOS"
-              subtitle={t.macIntelSubtitle}
-              size={macIntelSize}
-              versionMeta={macIntelMeta}
-              href={downloadHref("macIntel", release?.macIntel)}
-              icon={<AppleGlyph />}
-              labels={cardLabels}
-            />
-            <PlatformCard
-              platform="windows"
-              title="Windows"
-              subtitle={t.windowsSubtitle}
-              size={winSize}
-              versionMeta={winMeta}
-              href={downloadHref("windows", release?.windows)}
-              icon={<WindowsGlyph />}
-              labels={cardLabels}
-            />
-          </div>
-        </section>
-
         <section className={styles.requirements}>
           <div className={styles.requirementsInner}>
             <h2 className={styles.requirementsTitle}>{t.requirementsTitle}</h2>
             <div className={styles.requirementsGrid}>
               <div className={styles.requirementCard}>
                 <div className={styles.requirementHead}>
-                  <AppleGlyph />
+                  <MacOSGlyph />
                   <strong>macOS</strong>
                 </div>
                 <p>{t.macReq}</p>

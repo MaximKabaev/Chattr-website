@@ -6,7 +6,12 @@ import { useEffect, useState } from "react";
 import { apiFetch, ApiError, getToken, setToken } from "@/lib/api";
 import styles from "./login.module.css";
 import { getDictionary } from "@/i18n/dictionaries";
-import { defaultLocale, isLocale, localizedPath, type Locale } from "@/i18n/config";
+import {
+  defaultLocale,
+  isLocale,
+  localizedPath,
+  type Locale,
+} from "@/i18n/config";
 
 type LoginResponse = { token: string };
 
@@ -71,13 +76,15 @@ function AlertIcon() {
 export default function AccountLoginPage() {
   const router = useRouter();
   const params = useParams();
-  const rawLocale = typeof params.locale === "string" ? params.locale : defaultLocale;
+  const rawLocale =
+    typeof params.locale === "string" ? params.locale : defaultLocale;
   const locale: Locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const dict = getDictionary(locale);
   const t = dict.login;
   const accountPath = localizedPath(locale, "/account");
 
   const [identifier, setIdentifier] = useState("");
+  const [visible, setVisible] = useState(false);
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -90,7 +97,7 @@ export default function AccountLoginPage() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!identifier || !password) return;
+    if (!identifier.trim() || !password) return;
 
     setError(null);
     setSubmitting(true);
@@ -114,7 +121,7 @@ export default function AccountLoginPage() {
   }
 
   return (
-    <div className={styles.page}>
+    <main className={styles.page}>
       <div className={styles.shell}>
         <Link href={localizedPath(locale, "/")} className={styles.backLink}>
           &larr; {t.backLink}
@@ -135,6 +142,8 @@ export default function AccountLoginPage() {
                   className={styles.input}
                   type="text"
                   autoComplete="username"
+                  autoCapitalize="none"
+                  spellCheck={false}
                   placeholder={t.identifierPlaceholder}
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
@@ -143,15 +152,16 @@ export default function AccountLoginPage() {
                 />
               </span>
             </label>
-            <label className={styles.label}>
-              {t.passwordLabel}
+            <div className={styles.label}>
+              <label htmlFor="login-password">{t.passwordLabel}</label>
               <span className={styles.inputWrap}>
                 <span className={styles.inputIcon}>
                   <LockIcon />
                 </span>
                 <input
                   className={styles.input}
-                  type="password"
+                  id="login-password"
+                  type={visible ? "text" : "password"}
                   autoComplete="current-password"
                   placeholder="••••••••"
                   value={password}
@@ -159,12 +169,33 @@ export default function AccountLoginPage() {
                   disabled={submitting}
                   required
                 />
+                <button
+                  type="button"
+                  className={styles.reveal}
+                  aria-label={visible ? t.hidePassword : t.showPassword}
+                  onClick={() => setVisible(!visible)}
+                >
+                  <svg
+                    width="21"
+                    height="21"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+                    <circle cx="12" cy="12" r="3" />
+                    {visible && <path d="M3 3l18 18" />}
+                  </svg>
+                </button>
               </span>
-            </label>
+            </div>
           </div>
 
           {error && (
-            <p className={styles.error}>
+            <p role="alert" className={styles.error}>
               <AlertIcon />
               <span>{error}</span>
             </p>
@@ -173,7 +204,7 @@ export default function AccountLoginPage() {
           <button
             type="submit"
             className={styles.button}
-            disabled={submitting || !identifier || !password}
+            disabled={submitting || !identifier.trim() || !password}
           >
             {submitting ? (
               <>
@@ -188,12 +219,16 @@ export default function AccountLoginPage() {
 
         <p className={styles.footnote}>
           {t.footnoteBefore}{" "}
-          <Link href={localizedPath(locale, "/")} className={styles.footnoteAccent}>
+          <Link
+            href={localizedPath(locale, "/")}
+            className={styles.footnoteAccent}
+          >
             {t.footnoteLink}
           </Link>
           {t.footnoteAfter}
         </p>
       </div>
-    </div>
+      <div className={styles.art} aria-hidden="true" />
+    </main>
   );
 }

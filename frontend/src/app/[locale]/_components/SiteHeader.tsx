@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import HeaderAuthLink from "./HeaderAuthLink";
@@ -10,7 +11,6 @@ import { localizedPath, type Locale } from "@/i18n/config";
 
 type NavStrings = {
   logoAlt: string;
-  compare: string;
   blog: string;
   pricing: string;
   login: string;
@@ -92,26 +92,18 @@ export default function SiteHeader({ locale, nav, theme }: Props) {
           className={styles.logoGroup}
           onClick={closeMenu}
         >
-          <svg width="42" height="38" viewBox="0 0 44 38" aria-hidden="true">
-            <g fill="#63bf78">
-              <circle cx="31" cy="8.5" r="7.5" />
-              <path d="M19 30a12 12 0 0 1 24 0v7l-7-4H19Z" />
-            </g>
-            <g fill="currentColor">
-              <circle cx="13" cy="8.5" r="7.5" />
-              <path d="M1 30a12 12 0 0 1 24 0q0 3-4 3H8l-7 4Z" />
-            </g>
-          </svg>
+          <Image
+            src="/app-icon.png"
+            alt={nav.logoAlt}
+            width={36}
+            height={36}
+            className={styles.headerIcon}
+            priority
+          />
           <span className={styles.logoText}>Chattr</span>
         </Link>
 
         <nav className={styles.headerNav}>
-          <Link
-            href={localizedPath(locale, "/compare")}
-            className={styles.headerLink}
-          >
-            {nav.compare}
-          </Link>
           <Link
             href={localizedPath(locale, "/blog")}
             className={styles.headerLink}
@@ -183,12 +175,6 @@ export default function SiteHeader({ locale, nav, theme }: Props) {
               if ((event.target as Element).closest("a")) closeMenu();
             }}
           >
-            <Link
-              href={localizedPath(locale, "/compare")}
-              className={styles.mobileLink}
-            >
-              {nav.compare}
-            </Link>
             <Link
               href={localizedPath(locale, "/blog")}
               className={styles.mobileLink}

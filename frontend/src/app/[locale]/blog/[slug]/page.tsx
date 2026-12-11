@@ -205,13 +205,6 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
         </section>
 
-        <Link href={localizedPath(locale, "/compare")} className={styles.compareCard}>
-          <span className={styles.compareEyebrow}>{t.compareCardEyebrow}</span>
-          <h2 className={styles.postCardTitle}>{t.compareCardTitle}</h2>
-          <p className={styles.postCardExcerpt}>{t.compareCardDesc}</p>
-          <span className={styles.postCardCta}>{t.compareCardCta} &rarr;</span>
-        </Link>
-
         <section className={styles.cta}>
           <h2 className={styles.ctaTitle}>{t.ctaTitle}</h2>
           <p className={styles.ctaDesc}>{t.ctaDesc}</p>

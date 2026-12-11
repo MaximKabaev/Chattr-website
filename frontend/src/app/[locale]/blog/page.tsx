@@ -69,15 +69,6 @@ export default async function BlogIndexPage({ params }: Props) {
           })}
         </div>
 
-        {/* The comparison pages answer the question people arrive with most
-            often, so every blog reader gets a route to them. */}
-        <Link href={localizedPath(locale, "/compare")} className={styles.compareCard}>
-          <span className={styles.compareEyebrow}>{t.compareCardEyebrow}</span>
-          <h2 className={styles.postCardTitle}>{t.compareCardTitle}</h2>
-          <p className={styles.postCardExcerpt}>{t.compareCardDesc}</p>
-          <span className={styles.postCardCta}>{t.compareCardCta} &rarr;</span>
-        </Link>
-
         <p className={styles.disclaimer}>{t.disclaimer}</p>
       </main>
     </div>

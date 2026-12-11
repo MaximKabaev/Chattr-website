@@ -16,8 +16,7 @@
     "account": "Account",
     "menuOpen": "Open menu",
     "menuClose": "Close menu",
-    "blog": "Blog",
-    "compare": "Compare"
+    "blog": "Blog"
   },
   "theme": {
     "toggle": "Toggle theme",
@@ -112,9 +111,6 @@
       "eyebrow": "Reading",
       "title": "Worth",
       "titleAccent": "understanding",
-      "compareTitle": "Chattr next to other messengers",
-      "compareDesc": "Line-by-line comparisons with Signal, Telegram and WhatsApp. Honest about where Chattr wins and where you should pick something else.",
-      "compareCta": "Open the comparisons",
       "blogTitle": "The privacy blog",
       "blogDesc": "What encryption really protects, what metadata says about you, and what to do when a messenger stops connecting.",
       "blogCta": "Read the articles"
@@ -133,7 +129,6 @@
     "pricing": "Pricing",
     "account": "Manage subscription",
     "rights": "All rights reserved.",
-    "compare": "Comparisons",
     "blog": "Blog",
     "support": "Support"
   },
@@ -390,6 +385,8 @@
     "subtitle": "Sign in to manage your subscription and linked card.",
     "identifierLabel": "Username or email",
     "identifierPlaceholder": "username or you@example.com",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
     "passwordLabel": "Password",
     "errorFallback": "Couldn't sign in. Please try again later.",
     "submit": "Sign in",
@@ -433,247 +430,6 @@
     "noApp": "Don't have the app?",
     "rights": "All rights reserved."
   },
-  "compare": {
-    "indexMetaTitle": "Chattr compared with other messengers",
-    "indexMetaDescription": "Honest comparisons of Chattr with Signal, Telegram and WhatsApp: encryption, sign-up, and reachability on restricted networks.",
-    "indexEyebrow": "Comparisons",
-    "indexTitle": "Chattr and other",
-    "indexTitleAccent": "messengers",
-    "indexSubtitle": "We don't think Chattr wins on everything. Below are honest comparisons: where Chattr is the better choice, and where you should pick something else.",
-    "cardCta": "Read the comparison",
-    "tableHeadFeature": "Feature",
-    "tableHeadOther": "",
-    "shortAnswerLabel": "In short",
-    "chooseChattrTitle": "When to choose Chattr",
-    "chooseOtherTitle": "When to choose {other}",
-    "faqTitle": "Frequently asked questions",
-    "backToCompare": "← All comparisons",
-    "ctaTitle": "Try Chattr",
-    "ctaDesc": "Free, and setup takes under a minute.",
-    "disclaimer": "This comparison was written by the Chattr team and reflects publicly documented behaviour of each app. We aim to describe other messengers accurately — if you spot an error, please tell us.",
-    "items": {
-      "signal": {
-        "name": "Signal",
-        "metaTitle": "Chattr vs Signal: an honest comparison",
-        "metaDescription": "Chattr vs Signal: end-to-end encryption, anonymous sign-up without a phone number, and working on networks where messengers are blocked.",
-        "title": "Chattr vs",
-        "intro": "Signal is the benchmark for private messaging: end-to-end encryption by default, open source, run by a non-profit. Chattr solves a different problem — staying reachable where messengers get blocked, and asking for no personal details at sign-up.",
-        "shortAnswer": "If maximum cryptographic protection of your messages is the priority, choose Signal — it has end-to-end encryption by default and open source code. Choose Chattr if you need a connection on a network where other messengers don't work, and want to sign up without a phone number.",
-        "rows": [
-          {
-            "label": "Message encryption",
-            "chattr": "Encrypted in transit and on the server",
-            "other": "End-to-end encrypted (E2EE) by default"
-          },
-          {
-            "label": "Open source",
-            "chattr": "No",
-            "other": "Yes, client and server"
-          },
-          {
-            "label": "Sign-up",
-            "chattr": "Anonymous, no phone number",
-            "other": "Phone number required"
-          },
-          {
-            "label": "Works on blocked networks",
-            "chattr": "Yes, without a VPN",
-            "other": "Often needs a proxy or VPN"
-          },
-          {
-            "label": "Platforms",
-            "chattr": "iOS, Android, macOS, Windows",
-            "other": "iOS, Android, macOS, Windows, Linux"
-          },
-          {
-            "label": "Ads and trackers",
-            "chattr": "None",
-            "other": "None"
-          },
-          {
-            "label": "Price",
-            "chattr": "Free, optional Pro plan (150 ₽/month)",
-            "other": "Free, donation funded"
-          }
-        ],
-        "chooseChattr": [
-          "You're on a network where Signal is blocked and don't want to configure a VPN or proxy.",
-          "You don't want your messenger tied to a phone number.",
-          "You want one client across iPhone, Android, Mac and Windows with no extra setup."
-        ],
-        "chooseOther": [
-          "End-to-end encryption of your messages is a hard requirement.",
-          "You need the code to be open and independently audited.",
-          "The people you talk to are already on Signal."
-        ],
-        "faq": [
-          {
-            "q": "Does Chattr have end-to-end encryption like Signal?",
-            "a": "No. In Chattr, messages are encrypted in transit and on the server, which is not end-to-end encryption as Signal implements it. Chattr does not use your conversations for advertising and does not pass them to third parties, but Signal's protection model is stricter."
-          },
-          {
-            "q": "Is Chattr more secure than Signal?",
-            "a": "On the cryptographic model, no — Signal has end-to-end encryption by default and open source code. Chattr is stronger elsewhere: it requires no phone number to register and keeps working on networks where Signal is blocked."
-          },
-          {
-            "q": "Does Chattr need a phone number like Signal?",
-            "a": "No. Registration in Chattr is anonymous and no phone number is required. Signal asks for a phone number when you create an account."
-          },
-          {
-            "q": "Can I use Chattr and Signal at the same time?",
-            "a": "Yes. They are separate apps and do not conflict. Many people keep Signal for their most sensitive conversations and use Chattr for everyday messaging where Signal is unavailable."
-          }
-        ]
-      },
-      "telegram": {
-        "name": "Telegram",
-        "metaTitle": "Chattr vs Telegram: an honest comparison",
-        "metaDescription": "Chattr vs Telegram: how regular chats are encrypted, anonymous sign-up without a phone number, ads, and working without a VPN.",
-        "title": "Chattr vs",
-        "intro": "Telegram is a huge ecosystem: channels, bots, large groups, generous file limits. Chattr is deliberately simpler and focused on private everyday messaging that stays reachable on restricted networks.",
-        "shortAnswer": "Telegram wins on features and audience size. Choose Chattr if you don't want your account tied to a phone number, don't want ads, and need a connection on a network where Telegram is restricted. By default neither Telegram nor Chattr end-to-end encrypts regular chats.",
-        "rows": [
-          {
-            "label": "Regular chat encryption",
-            "chattr": "Encrypted in transit and on the server",
-            "other": "Encrypted in transit and on the server"
-          },
-          {
-            "label": "End-to-end encryption",
-            "chattr": "No",
-            "other": "Secret Chats only — one-to-one, opt-in"
-          },
-          {
-            "label": "Sign-up",
-            "chattr": "Anonymous, no phone number",
-            "other": "Phone number required"
-          },
-          {
-            "label": "Ads",
-            "chattr": "None",
-            "other": "Sponsored messages in public channels"
-          },
-          {
-            "label": "Works on blocked networks",
-            "chattr": "Yes, without a VPN",
-            "other": "Network dependent, often needs a proxy"
-          },
-          {
-            "label": "Platforms",
-            "chattr": "iOS, Android, macOS, Windows",
-            "other": "iOS, Android, macOS, Windows, Linux, web"
-          },
-          {
-            "label": "Channels, bots, large groups",
-            "chattr": "No",
-            "other": "Yes"
-          }
-        ],
-        "chooseChattr": [
-          "You don't want your conversations tied to a phone number.",
-          "You don't need channels and bots — just a clean messenger with no ads.",
-          "You need a connection where Telegram is restricted, without configuring a proxy."
-        ],
-        "chooseOther": [
-          "You need channels, bots, large groups or large file transfers.",
-          "Everyone you talk to is already on Telegram.",
-          "You want opt-in Secret Chats with end-to-end encryption for specific conversations."
-        ],
-        "faq": [
-          {
-            "q": "Is Chattr more private than Telegram?",
-            "a": "For regular chats the encryption models are close: in both Telegram and Chattr messages are protected in transit and on the server rather than end-to-end. Chattr is more private in other ways: sign-up needs no phone number, and the app carries no ads or third-party trackers."
-          },
-          {
-            "q": "Does Chattr have channels and bots like Telegram?",
-            "a": "No. Chattr is a messenger for personal and group conversation. There are no channels, bots or publishing tools, and that is a deliberate choice."
-          },
-          {
-            "q": "Does Chattr work where Telegram is blocked?",
-            "a": "Yes. Chattr is built to work on restricted networks and does not require a separate VPN or proxy configuration."
-          },
-          {
-            "q": "Does Chattr require a phone number?",
-            "a": "No, registration is anonymous. Telegram asks for a phone number when you create an account."
-          }
-        ]
-      },
-      "whatsapp": {
-        "name": "WhatsApp",
-        "metaTitle": "Chattr vs WhatsApp: an honest comparison",
-        "metaDescription": "Chattr vs WhatsApp: end-to-end encryption, metadata collection, signing up without a phone number, and working without a VPN.",
-        "title": "Chattr vs",
-        "intro": "WhatsApp uses end-to-end encryption by default, but it is owned by Meta and requires a phone number. Chattr collects no data for an advertising ecosystem and lets you create an account anonymously.",
-        "shortAnswer": "WhatsApp has stronger protection of message content — it is end-to-end encrypted by default. Choose Chattr if you'd rather not hand your phone number and conversation metadata to a large advertising company, and you need a connection on restricted networks.",
-        "rows": [
-          {
-            "label": "Message encryption",
-            "chattr": "Encrypted in transit and on the server",
-            "other": "End-to-end encrypted (E2EE) by default"
-          },
-          {
-            "label": "Owner",
-            "chattr": "Independent team",
-            "other": "Meta"
-          },
-          {
-            "label": "Sign-up",
-            "chattr": "Anonymous, no phone number",
-            "other": "Phone number required"
-          },
-          {
-            "label": "Metadata collection",
-            "chattr": "Minimal",
-            "other": "Substantial, part of the Meta ecosystem"
-          },
-          {
-            "label": "Works on blocked networks",
-            "chattr": "Yes, without a VPN",
-            "other": "Often needs a VPN"
-          },
-          {
-            "label": "Platforms",
-            "chattr": "iOS, Android, macOS, Windows",
-            "other": "iOS, Android, macOS, Windows, web"
-          },
-          {
-            "label": "Ads and trackers",
-            "chattr": "None",
-            "other": "Advertising across linked Meta services"
-          }
-        ],
-        "chooseChattr": [
-          "You don't want your messenger tied to Meta's advertising ecosystem.",
-          "You aren't willing to hand over a phone number just to register.",
-          "You need a connection on a network where WhatsApp is restricted."
-        ],
-        "chooseOther": [
-          "End-to-end encryption of message content is a hard requirement.",
-          "You need to reach people who use no other messenger.",
-          "You rely on voice and video calls with large numbers of participants."
-        ],
-        "faq": [
-          {
-            "q": "Is Chattr more secure than WhatsApp?",
-            "a": "For message content, no — WhatsApp has end-to-end encryption on by default. Chattr wins on a different kind of privacy: anonymous sign-up with no phone number, minimal metadata, and no link to an advertising ecosystem."
-          },
-          {
-            "q": "Does Chattr collect metadata like WhatsApp?",
-            "a": "Chattr collects the minimum operational data needed to deliver messages and does not use it for advertising. The details are set out in the privacy policy."
-          },
-          {
-            "q": "Does Chattr require a phone number?",
-            "a": "No. Unlike WhatsApp, Chattr does not require a phone number — registration is anonymous."
-          },
-          {
-            "q": "Does Chattr work without a VPN where WhatsApp is blocked?",
-            "a": "Yes. Chattr is built to work on restricted networks and does not require a separate VPN."
-          }
-        ]
-      }
-    },
-    "ctaButton": "Download Chattr"
-  },
   "blog": {
     "indexMetaTitle": "Chattr Blog: privacy, encryption and staying connected",
     "indexMetaDescription": "Plain explanations of how private messengers actually work: what encryption protects, what metadata says about you, and what to do when your network filters traffic.",
@@ -688,100 +444,11 @@
     "faqTitle": "Frequently asked questions",
     "relatedTitle": "Read next",
     "readingTimeSuffix": "read",
-    "compareCardEyebrow": "Comparisons",
-    "compareCardTitle": "Chattr next to other messengers",
-    "compareCardDesc": "Line-by-line comparisons with Signal, Telegram and WhatsApp: encryption, sign-up, behaviour on filtered networks. Honest about where Chattr wins and where you should pick something else.",
-    "compareCardCta": "Open the comparisons",
     "ctaTitle": "Try Chattr",
     "ctaDesc": "Free, no phone number required, and setup takes less than a minute.",
     "ctaButton": "Download Chattr",
     "disclaimer": "Written by the Chattr team. We describe other apps from their public documentation and try hard to be accurate. If you spot a mistake, email us and we will correct it.",
     "posts": {
-      "how-to-choose-private-messenger": {
-        "title": "How to choose a private messenger: 7 questions worth asking",
-        "metaTitle": "How to choose a private messenger: 7 questions",
-        "metaDescription": "The word “private” in an app description guarantees nothing. Seven questions whose answers genuinely separate one messenger from another.",
-        "excerpt": "The word “private” in an app description guarantees nothing, because everyone writes it. Here are seven questions whose answers genuinely separate one app from another.",
-        "readingTime": "9 min",
-        "lead": "Almost every messenger calls itself private. The word costs nothing, because it can hide completely different things: one app encrypts only the network connection, another keeps your messages unreadable even to its own servers, and a third simply does not show ads. The seven questions below pull those cases apart. The answers are usually somewhere in the documentation, and when they are not, that is an answer too.",
-        "sections": [
-          {
-            "heading": "1. What is encrypted, and from whom",
-            "paragraphs": [
-              "Encryption happens in three different places, and they get confused constantly. The difference matters, because it decides who could in theory read your conversations.",
-              "The strictest model, end-to-end encryption, means the keys live only on the participants' devices and the server physically cannot decrypt a message. That is how Signal and WhatsApp work. In Chattr, messages are encrypted in transit and on the server, but this is not end-to-end encryption: we do not use conversations for advertising and do not share them with third parties, yet Signal's model is stricter. If end-to-end is a hard requirement for you, the honest answer points to Signal."
-            ],
-            "bullets": [
-              "Transport encryption (TLS): protects against anyone listening between you and the server. Nearly universal, ordinary websites have it too.",
-              "Encryption at rest: data sits on the server's disks encrypted. Helps if a disk is stolen, but the service holds the keys.",
-              "End-to-end encryption (E2EE): only the participants hold keys, and the server cannot decrypt even if it wanted to."
-            ]
-          },
-          {
-            "heading": "2. What you have to hand over to sign up",
-            "paragraphs": [
-              "A phone number is usually tied to your legal identity, your bank card and a dozen other services. A messenger that requires one knows who you are regardless of how well it encrypts messages. It can also find you by number in other people's address books, so your account surfaces to people you never gave it to.",
-              "Chattr sign-up is anonymous and needs no phone number. That does not make Chattr cryptographically safer than Signal, but it removes the most obvious link between an account and a person."
-            ],
-            "bullets": []
-          },
-          {
-            "heading": "3. What metadata is left behind",
-            "paragraphs": [
-              "Even when message content is sealed properly, a layer of data remains around it: who contacted whom, when, how often, from which IP address, how large the attachment was. That layer reconstructs a great deal, sometimes more than the text itself would.",
-              "So the useful question is not “do you encrypt messages” but “what do you keep about the fact that a conversation happened, and for how long”. We wrote about this separately in the article on metadata."
-            ],
-            "bullets": []
-          },
-          {
-            "heading": "4. What happens when the network is filtered",
-            "paragraphs": [
-              "Privacy is worthless if the app will not open. On networks that filter traffic, messengers stop connecting, slow to a crawl or lose media delivery, and the usual answer, install a VPN, does not always hold: VPNs get blocked too, they drain the battery, and they require trusting one more intermediary.",
-              "Chattr is built to stay reachable on those networks without a separate VPN. That is its core job and the main reason people use it alongside cryptographically stricter alternatives."
-            ],
-            "bullets": []
-          },
-          {
-            "heading": "5. Is the source code open",
-            "paragraphs": [
-              "Open source lets independent specialists verify that an app does what it claims. It is a strong argument, and Chattr loses this one: our code is closed. Signal publishes both client and server, so if independent verifiability is critical to you, that counts in its favour.",
-              "Worth remembering, though, that open source is not the same as secure: what matters is whether an audit happened, who ran it, and whether the published code matches the build that actually ships in the app store."
-            ],
-            "bullets": []
-          },
-          {
-            "heading": "6. How the app makes money",
-            "paragraphs": [
-              "A free product always has a revenue source, and that source sets its incentives. If it is advertising, the app benefits from knowing more about you. If it is a subscription or donations, it earns when you are satisfied rather than when you have been profiled more precisely.",
-              "Chattr is free, and the optional Pro subscription costs 150 RUB a month, which pays for servers and development. There are no ads, no trackers, and no data sales."
-            ],
-            "bullets": []
-          },
-          {
-            "heading": "7. What happens to your data if you leave",
-            "paragraphs": [
-              "Good sign: the service has a clear page about deleting your account, and it is not hidden. Bad sign: deletion only happens through a support conversation and no timeframe is stated anywhere.",
-              "Check this before you move your conversations in, not afterwards. Chattr documents account and data deletion on a dedicated page."
-            ],
-            "bullets": []
-          }
-        ],
-        "keyTakeaway": "No messenger wins on all seven points. Signal is stricter cryptographically, Chattr is stronger on availability and anonymous sign-up, and the mainstream apps are more convenient because everyone you talk to is already there. It helps to decide which two or three points are genuinely non-negotiable for you, and choose on those rather than on the word “private” in a description.",
-        "faq": [
-          {
-            "q": "Can I use several messengers at once?",
-            "a": "Yes, and plenty of people do. A common setup is Signal for the most sensitive conversations and Chattr for everyday messaging on networks where Signal will not connect. The apps do not interfere with each other."
-          },
-          {
-            "q": "Is turning on a VPN enough to make my messaging private?",
-            "a": "No. A VPN changes which intermediary sees your traffic, but not what the messenger stores about you on its own side. These are different layers, and one does not replace the other."
-          },
-          {
-            "q": "Does Chattr have end-to-end encryption?",
-            "a": "No. Messages are encrypted in transit and on the server, but that is not end-to-end encryption. We say so plainly, because presenting one as the other in an app description would be dishonest."
-          }
-        ]
-      },
       "messenger-blocked-what-to-do": {
         "title": "Your messenger got blocked: what actually helps, and what does not",
         "metaTitle": "Your messenger got blocked: what to do",
@@ -967,8 +634,7 @@
           {
             "heading": "Where Chattr stands",
             "paragraphs": [
-              "Plainly: Chattr does not have end-to-end encryption. Messages are encrypted in transit and on the server, we do not use conversations for advertising and do not share them with third parties, but cryptographically that is weaker than Signal or WhatsApp, and we are not going to phrase it any other way.",
-              "Chattr solves a different problem: staying reachable where other messengers will not connect, and asking for no phone number and no personal data at sign-up. If you need the strictest possible cryptography for a particular conversation, it is reasonable to use Signal for it and keep Chattr for everyday messaging on networks where Signal does not work. We think that answer is more useful than an advertisement."
+              "Chattr encrypts messages in transit and on the server. Chattr does not use end-to-end encryption. We do not use conversations for advertising or share them with third parties."
             ],
             "bullets": []
           }

@@ -128,37 +128,6 @@
   color: var(--green-400);
 }
 
-/* Cross-link to the comparison pages */
-.compareCard {
-  display: block;
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--green-500);
-  border-radius: 18px;
-  background: var(--surface);
-  padding: 1.6rem 1.75rem;
-  color: inherit;
-  margin-bottom: 2.5rem;
-  transition: border-color 0.2s ease;
-}
-
-.compareCard:hover {
-  border-color: var(--green-500);
-}
-
-.compareEyebrow {
-  display: block;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--green-600);
-  margin-bottom: 0.5rem;
-}
-
-:global(html[data-theme="dark"]) .compareEyebrow {
-  color: var(--green-400);
-}
-
 /* Article */
 .articleMeta {
   display: flex;
