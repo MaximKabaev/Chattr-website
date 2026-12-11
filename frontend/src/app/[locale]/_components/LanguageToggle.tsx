@@ -23,10 +23,9 @@ export default function LanguageToggle({
 }: Props) {
   const pathname = usePathname() || "/";
 
-  // Strip any non-default locale prefix to recover the canonical (default) path.
+  // Static rendering can include the internal /ru prefix even on unprefixed URLs.
   let basePath = pathname;
   for (const l of locales) {
-    if (l === defaultLocale) continue;
     if (pathname === `/${l}`) {
       basePath = "/";
       break;

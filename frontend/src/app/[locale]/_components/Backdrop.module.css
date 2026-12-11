@@ -1,0 +1,16 @@
+.scene {
+  min-height: calc(100svh - var(--header-height));
+  background:
+    linear-gradient(#12332938, #12332970),
+    url(/alpine.webp) center / cover;
+  padding: clamp(24px, 4vw, 60px) 5vw;
+}
+.panel {
+  width: min(100%, 520px);
+  padding: clamp(20px, 4vw, 48px);
+  background: var(--background);
+  border: none;
+  border-radius: 32px;
+  box-shadow: 0 28px 60px #06292a2b;
+  overflow-wrap: anywhere;
+}

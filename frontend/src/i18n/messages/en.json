@@ -37,23 +37,15 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "Private messenger · iOS, Android, Mac, Windows",
-      "titleLine1": "Messaging without",
-      "titleAccent": "compromise.",
-      "tagline": "Chattr is a messenger built for people who value their privacy. No ads, no selling your data, no trackers. Just dependable conversation.",
-      "appStore": "Download on the App Store",
-      "googlePlay": "Get it on Google Play",
-      "appGallery": "Explore it on AppGallery",
-      "alsoFor": "Also for:"
+      "eyebrow": "Private messenger",
+      "titleLine1": "Stay close.",
+      "titleAccent": "Anywhere.",
+      "tagline": "Private messages and calls on all your devices. No ads, no trackers, just your people.",
+      "scroll": "Discover Chattr"
     },
     "preview": {
-      "name": "Anna",
-      "online": "online",
-      "msg1": "Hey! Is it safe to talk here?",
-      "msg2": "Yes. No ads, no trackers 🌿",
-      "msg3": "And they don't sell our data?",
-      "msg4": "Never.",
-      "badge": "Protected"
+      "msg1": "Mountains this weekend?",
+      "msg2": "Count me in!"
     },
     "trust": {
       "noData": "No selling data",
@@ -63,8 +55,8 @@
     },
     "features": {
       "eyebrow": "What's inside",
-      "title": "A messenger built",
-      "titleAccent": "for its people",
+      "title": "Your conversations,",
+      "titleAccent": "on your terms.",
       "card1Title": "Private by default",
       "card1Desc": "Your messages are encrypted in transit and on the server. We don't use them for ads or hand them to third parties.",
       "card2Title": "Works without a VPN",

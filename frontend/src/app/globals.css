@@ -1,28 +1,43 @@
+@font-face {
+  font-family: Manrope;
+  src: url(/fonts/manrope-latin-wght-normal.woff2) format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url(/fonts/manrope-cyrillic-wght-normal.woff2) format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
 :root {
-  --green-400: #5cb839;
-  --green-500: #4da832;
-  --green-600: #2d6a1e;
-  --green-700: #1e4d14;
+  --green-400: #59b889;
+  --green-500: #087452;
+  --green-600: #08583f;
+  --green-700: #103e32;
 
-  --background: #fafafa;
-  --foreground: #111111;
-  --muted: #6b7280;
-  --surface: #f0f2f5;
-  --surface-hover: #e4e7ec;
-  --border: #e2e4e9;
+  --background: #fbfaf5;
+  --foreground: #102f27;
+  --muted: #51665e;
+  --surface: #edf2eb;
+  --surface-hover: #e1ebe1;
+  --border: #d7e1da;
 
   /* Fixed site header height — body offsets by it, the hero subtracts it. */
-  --header-height: 64px;
+  --header-height: 76px;
 }
 
 :root[data-theme="dark"] {
-  --background: #0a0c10;
-  --foreground: #f0f1f3;
-  --muted: #9ca3af;
-  --surface: #13161c;
-  --surface-hover: #1a1e28;
-  --border: #23272f;
+  --background: #0b201c;
+  --foreground: #f5faf5;
+  --muted: #abc3b9;
+  --surface: #142f28;
+  --surface-hover: #204036;
+  --border: #2e4a42;
   color-scheme: dark;
+  --green-400: #86e0ab;
+  --green-600: #85d9ae;
 }
 
 html {
@@ -32,17 +47,23 @@ html {
 html,
 body {
   max-width: 100vw;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
+  font-family:
+    Manrope,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
   padding-top: var(--header-height);
 }
 
@@ -55,4 +76,43 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+html {
+  scroll-padding-top: var(--header-height);
+}
+body {
+  --font-geist-mono: ui-monospace, monospace;
+  --font-geist-sans: Manrope, sans-serif;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+:focus-visible {
+  outline: 3px solid #db882b;
+  outline-offset: 4px;
+}
+@media (max-width: 850px) {
+  :root {
+    --header-height: 64px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

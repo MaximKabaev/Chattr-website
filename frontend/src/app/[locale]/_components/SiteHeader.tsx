@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import HeaderAuthLink from "./HeaderAuthLink";
@@ -59,6 +58,13 @@ function MenuGlyph({ open }: { open: boolean }) {
 }
 
 export default function SiteHeader({ locale, nav, theme }: Props) {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 32);
+    update();
+    window.addEventListener("scroll", update);
+    return () => window.removeEventListener("scroll", update);
+  }, []);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -66,27 +72,36 @@ export default function SiteHeader({ locale, nav, theme }: Props) {
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") setOpen(false);
     }
+    const wide = window.matchMedia("(min-width: 851px)");
+    const close = () => setOpen(false);
+    wide.addEventListener("change", close);
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    return () => {
+      wide.removeEventListener("change", close);
+      document.removeEventListener("keydown", onKey);
+    };
   }, [open]);
 
   const closeMenu = () => setOpen(false);
 
   return (
-    <header className={styles.header}>
+    <header className={styles.header} data-top={!scrolled && !open}>
       <div className={styles.headerInner}>
         <Link
           href={localizedPath(locale, "/")}
           className={styles.logoGroup}
           onClick={closeMenu}
         >
-          <Image
-            src="/app-icon.png"
-            alt={nav.logoAlt}
-            width={36}
-            height={36}
-            className={styles.headerIcon}
-          />
+          <svg width="42" height="38" viewBox="0 0 44 38" aria-hidden="true">
+            <g fill="#63bf78">
+              <circle cx="31" cy="8.5" r="7.5" />
+              <path d="M19 30a12 12 0 0 1 24 0v7l-7-4H19Z" />
+            </g>
+            <g fill="currentColor">
+              <circle cx="13" cy="8.5" r="7.5" />
+              <path d="M1 30a12 12 0 0 1 24 0q0 3-4 3H8l-7 4Z" />
+            </g>
+          </svg>
           <span className={styles.logoText}>Chattr</span>
         </Link>
 
@@ -153,47 +168,59 @@ export default function SiteHeader({ locale, nav, theme }: Props) {
       </div>
 
       {open && (
-        <div id="site-mobile-menu" className={styles.mobilePanel}>
-          <Link
-            href={localizedPath(locale, "/compare")}
-            className={styles.mobileLink}
+        <>
+          <button
+            type="button"
+            aria-label={nav.menuClose}
+            tabIndex={-1}
+            className={styles.scrim}
             onClick={closeMenu}
+          />
+          <nav
+            id="site-mobile-menu"
+            className={styles.mobilePanel}
+            onClick={(event) => {
+              if ((event.target as Element).closest("a")) closeMenu();
+            }}
           >
-            {nav.compare}
-          </Link>
-          <Link
-            href={localizedPath(locale, "/blog")}
-            className={styles.mobileLink}
-            onClick={closeMenu}
-          >
-            {nav.blog}
-          </Link>
-          <Link
-            href={localizedPath(locale, "/pricing")}
-            className={styles.mobileLink}
-            onClick={closeMenu}
-          >
-            {nav.pricing}
-          </Link>
-          <div className={styles.mobileRow}>
-            <HeaderAuthLink
-              locale={locale}
-              loginLabel={nav.login}
-              accountLabel={nav.account}
-              loginClassName={styles.mobileLink}
-              profileClassName={styles.headerProfile}
-            />
+            <Link
+              href={localizedPath(locale, "/compare")}
+              className={styles.mobileLink}
+            >
+              {nav.compare}
+            </Link>
+            <Link
+              href={localizedPath(locale, "/blog")}
+              className={styles.mobileLink}
+            >
+              {nav.blog}
+            </Link>
+            <Link
+              href={localizedPath(locale, "/pricing")}
+              className={styles.mobileLink}
+            >
+              {nav.pricing}
+            </Link>
             <div className={styles.mobileRow}>
-              <LanguageToggle
+              <HeaderAuthLink
                 locale={locale}
-                className={styles.langToggle}
-                itemClassName={styles.langItem}
-                activeClassName={styles.langActive}
+                loginLabel={nav.login}
+                accountLabel={nav.account}
+                loginClassName={styles.mobileLink}
+                profileClassName={styles.headerProfile}
               />
-              <ThemeToggle labels={theme} />
+              <div className={styles.mobileRow}>
+                <LanguageToggle
+                  locale={locale}
+                  className={styles.langToggle}
+                  itemClassName={styles.langItem}
+                  activeClassName={styles.langActive}
+                />
+                <ThemeToggle labels={theme} />
+              </div>
             </div>
-          </div>
-        </div>
+          </nav>
+        </>
       )}
     </header>
   );

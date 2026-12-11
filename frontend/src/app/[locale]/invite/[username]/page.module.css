@@ -1,13 +1,13 @@
 .page {
-  min-height: 100vh;
+  composes: scene from "../../_components/Backdrop.module.css";
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 2rem;
 }
 
 .main {
+  composes: panel from "../../_components/Backdrop.module.css";
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -54,7 +54,9 @@
   padding: 0.875rem 2rem;
   border-radius: 14px;
   text-decoration: none;
-  transition: background 0.15s, transform 0.15s;
+  transition:
+    background 0.15s,
+    transform 0.15s;
 }
 
 .openButton:hover {
@@ -82,7 +84,9 @@
   border-radius: 14px;
   border: 1.5px solid var(--border);
   text-decoration: none;
-  transition: border-color 0.15s, color 0.15s;
+  transition:
+    border-color 0.15s,
+    color 0.15s;
 }
 
 .storeButton:hover {
@@ -102,4 +106,21 @@
   padding-top: 4rem;
   font-size: 0.8rem;
   color: var(--muted);
+}
+
+.main {
+  margin: auto;
+}
+.footer {
+  color: white;
+  font-weight: 650;
+  text-shadow: 0 1px 4px #082921;
+  padding-top: 2rem;
+}
+.openButton,
+.storeButton {
+  border-radius: 44px;
+}
+.storeButton {
+  color: var(--foreground);
 }

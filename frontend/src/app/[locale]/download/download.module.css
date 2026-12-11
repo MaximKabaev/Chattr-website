@@ -18,8 +18,18 @@
     transparent 0
   );
   background-size: 28px 28px;
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.3) 70%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.3) 70%, transparent 100%);
+  mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.7) 0%,
+    rgba(0, 0, 0, 0.3) 70%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.7) 0%,
+    rgba(0, 0, 0, 0.3) 70%,
+    transparent 100%
+  );
   pointer-events: none;
 }
 
@@ -222,13 +232,19 @@
   font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
-  transition: transform 0.15s, box-shadow 0.15s;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 4px 16px rgba(0, 0, 0, 0.06);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.08),
+    0 4px 16px rgba(0, 0, 0, 0.06);
 }
 
 .storeButton:hover {
   transform: translateY(-1px);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1), 0 8px 24px rgba(0, 0, 0, 0.1);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.1),
+    0 8px 24px rgba(0, 0, 0, 0.1);
 }
 
 .apkLink {
@@ -280,19 +296,27 @@
   border-radius: 20px;
   color: var(--foreground);
   text-decoration: none;
-  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s, background 0.15s;
+  transition:
+    transform 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s,
+    background 0.15s;
   min-height: 220px;
 }
 
 .platformCard:hover {
   transform: translateY(-2px);
   border-color: var(--green-500);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 12px 28px -10px rgba(15, 23, 42, 0.18);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 12px 28px -10px rgba(15, 23, 42, 0.18);
 }
 
 .platformCardRecommended {
   border-color: var(--green-500);
-  box-shadow: 0 0 0 1px var(--green-500) inset, 0 12px 28px -10px rgba(92, 184, 57, 0.25);
+  box-shadow:
+    0 0 0 1px var(--green-500) inset,
+    0 12px 28px -10px rgba(92, 184, 57, 0.25);
 }
 
 .platformCardDisabled {
@@ -499,5 +523,148 @@
   }
   .headerInner {
     padding: 0 1.25rem;
+  }
+}
+.page::before,
+.heroGlow {
+  display: none;
+}
+.hero {
+  padding: clamp(55px, 7vw, 120px) 6vw;
+  background:
+    linear-gradient(90deg, #eff7f9 5%, #eef7fbee 35%, transparent 85%),
+    url(/alpine.webp) center 62% / cover;
+  color: #103c32;
+  margin-bottom: 3rem;
+}
+.heroInner {
+  text-align: left;
+  align-items: start;
+  max-width: 1180px;
+}
+.hero .title {
+  font-size: clamp(2.6rem, 5.3vw, 6rem);
+  letter-spacing: -0.06em;
+  max-width: 11em;
+}
+.hero .tagline {
+  color: #153c32;
+  max-width: min(46vw, 480px);
+  font-weight: 550;
+}
+.storeButton {
+  border-radius: 48px;
+}
+.platformCard,
+.requirementCard {
+  border-radius: 26px;
+}
+@media (max-width: 760px) {
+  .hero {
+    margin-bottom: 20px;
+    padding: 28px 5.5vw clamp(102px, 31vw, 182px);
+    background:
+      linear-gradient(#e9f6fa 40%, transparent 80%),
+      url(/alpine.webp) 76% 68% / cover;
+  }
+  .hero .title {
+    font-size: clamp(32px, 9.8vw, 48px);
+  }
+  .hero .tagline {
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 1.35;
+    max-width: none;
+  }
+  .sectionTitle,
+  .requirementsTitle {
+    width: 100%;
+    text-align: left;
+    font-size: 23px;
+    letter-spacing: -0.04em;
+    margin-bottom: 16px;
+  }
+  .mobile,
+  .platforms,
+  .requirements {
+    padding-inline: 5.5vw;
+  }
+  .storeRow {
+    gap: 10px;
+  }
+  .storeButton {
+    padding: 14px 18px;
+    min-height: 52px;
+    justify-content: flex-start;
+    gap: 14px;
+    border-radius: 16px;
+  }
+  .storeButton::after {
+    content: "↗";
+    margin-left: auto;
+    font-size: 19px;
+  }
+  .apkLink {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: var(--surface);
+    width: 100%;
+    gap: 14px;
+    line-height: 1.5;
+  }
+  .platformsInner {
+    gap: 12px;
+  }
+  .platformCard {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 12px;
+    min-height: 0;
+    padding: 16px;
+    border-radius: 20px;
+  }
+  .platformIcon {
+    width: 40px;
+    height: 40px;
+  }
+  .platformTitle {
+    font-size: 18px;
+  }
+  .platformVersion {
+    margin-top: 5px;
+  }
+  .platformMeta {
+    grid-column: 1/-1;
+    padding-top: 12px;
+  }
+  .platformCardRecommended {
+    padding-top: 46px;
+  }
+  .recommendedBadge {
+    left: 16px;
+    right: auto;
+    top: 12px;
+  }
+  .requirements {
+    padding-block: 26px;
+  }
+  .requirementsGrid {
+    gap: 12px;
+  }
+  .requirementCard {
+    padding: 18px;
+    border-radius: 20px;
+  }
+  .footerInner,
+  .footerLinks {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .footerLinks a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
   }
 }

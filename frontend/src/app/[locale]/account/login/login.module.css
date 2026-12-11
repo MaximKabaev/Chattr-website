@@ -1,17 +1,16 @@
 .page {
+  composes: scene from "../../_components/Backdrop.module.css";
   position: relative;
-  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2rem 1.25rem;
   overflow: hidden;
   isolation: isolate;
 }
 
 .shell {
+  composes: panel from "../../_components/Backdrop.module.css";
   position: relative;
-  width: 100%;
   max-width: 440px;
   display: flex;
   flex-direction: column;
@@ -112,7 +111,10 @@
   color: var(--foreground);
   font-size: 0.98rem;
   font-family: inherit;
-  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    background 0.15s;
 }
 
 .input::placeholder {
@@ -164,7 +166,10 @@
   border: none;
   cursor: pointer;
   font-family: inherit;
-  transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+  transition:
+    background 0.15s,
+    transform 0.15s,
+    box-shadow 0.15s;
   box-shadow: 0 8px 20px -8px rgba(92, 184, 57, 0.55);
 }
 
@@ -225,5 +230,28 @@
 
   .card {
     padding: 1.5rem 1.25rem;
+  }
+}
+.shell .card {
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+@media (max-width: 680px) {
+  .input {
+    font-size: 16px;
+    min-height: 48px;
+  }
+  .backLink {
+    min-height: 44px;
+    margin-bottom: 10px;
+  }
+  .shell {
+    padding-top: 12px;
+    border-radius: 24px;
+  }
+  .subtitle {
+    margin-bottom: 22px;
   }
 }

@@ -134,8 +134,8 @@ export default async function ComparisonPage({ params }: Props) {
               {item.rows.map((row) => (
                 <tr key={row.label}>
                   <th scope="row">{row.label}</th>
-                  <td className={styles.cellChattr}>{row.chattr}</td>
-                  <td>{row.other}</td>
+                  <td className={styles.cellChattr}><span className={styles.mobileLabel} aria-hidden="true">Chattr</span>{row.chattr}</td>
+                  <td><span className={styles.mobileLabel} aria-hidden="true">{item.name}</span>{row.other}</td>
                 </tr>
               ))}
             </tbody>

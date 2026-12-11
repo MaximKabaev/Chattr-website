@@ -6,19 +6,19 @@
   z-index: 100;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  background: rgba(250, 250, 250, 0.75);
+  background: rgba(251, 250, 245, 0.88);
   border-bottom: 1px solid var(--border);
 }
 
 :global(html[data-theme="dark"]) .header {
-  background: rgba(10, 12, 16, 0.75);
+  background: rgba(11, 32, 28, 0.9);
 }
 
 .headerInner {
-  max-width: 1180px;
+  max-width: 1540px;
   margin: 0 auto;
-  padding: 0 2rem;
-  height: 64px;
+  padding: 0 6vw;
+  height: var(--header-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -37,20 +37,23 @@
 }
 
 .logoText {
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.055em;
 }
 
 .headerNav {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: clamp(14px, 2vw, 36px);
+  flex: 1;
+  justify-content: flex-end;
 }
 
 .headerLink {
   font-size: 0.9rem;
-  color: var(--muted);
+  color: var(--foreground);
+  font-weight: 650;
   transition: color 0.15s;
 }
 
@@ -62,8 +65,9 @@
   font-size: 1rem;
   font-weight: 600;
   color: #fff;
-  background: var(--green-500);
-  padding: 0.5rem 1.25rem;
+  background: var(--foreground);
+  color: var(--background);
+  padding: 0.68rem 1.45rem;
   border-radius: 9999px;
   transition: background 0.15s;
   white-space: nowrap;
@@ -83,7 +87,10 @@
   color: var(--foreground);
   background: var(--surface);
   border: 1px solid var(--border);
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
 }
 
 .headerProfile:hover {
@@ -109,7 +116,10 @@
   color: var(--foreground);
   cursor: pointer;
   padding: 0;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
 }
 
 .hamburger:hover {
@@ -120,7 +130,7 @@
 .mobilePanel {
   display: flex;
   flex-direction: column;
-  padding: 0.5rem 1.25rem 1rem;
+  padding: 0.68rem 1.45rem 1rem;
   background: rgba(250, 250, 250, 0.95);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -164,10 +174,13 @@
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: var(--muted);
+  color: var(--foreground);
+  font-weight: 650;
   padding: 0.2rem 0.55rem;
   border-radius: 9999px;
-  transition: color 0.15s, background 0.15s;
+  transition:
+    color 0.15s,
+    background 0.15s;
 }
 
 .langItem:hover {
@@ -180,14 +193,14 @@
 }
 
 /* Three nav links plus the toggles and the CTA need the breathing room back
-   before the mobile menu takes over at 720px. */
+   before the mobile menu takes over at 850px. */
 @media (max-width: 980px) {
   .headerNav {
     gap: 1.05rem;
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 850px) {
   .headerInner {
     padding: 0 1.25rem;
   }
@@ -203,5 +216,152 @@
   .headerCta {
     font-size: 0.95rem;
     padding: 0.45rem 1rem;
+  }
+}
+
+.header {
+  transition:
+    background 0.25s,
+    border-color 0.25s;
+}
+:global(body:has([data-landscape])) .header[data-top="true"] {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-color: transparent;
+}
+.headerNav > :nth-child(3) {
+  margin-right: auto;
+}
+.headerNav {
+  margin-left: clamp(10px, 5vw, 88px);
+}
+.headerLink:hover {
+  color: var(--green-600);
+}
+.langToggle,
+.hamburger {
+  border-color: color-mix(in srgb, currentColor 18%, transparent);
+}
+.langActive {
+  background: var(--foreground);
+  color: var(--background);
+}
+.headerCta:hover {
+  background: var(--green-500);
+  color: white;
+}
+@media (max-width: 1020px) {
+  .headerNav {
+    margin-left: 4px;
+  }
+  .headerInner {
+    padding: 0 3vw;
+  }
+}
+@media (max-width: 850px) {
+  .headerInner {
+    padding: 0 5vw;
+  }
+  .logoGroup svg {
+    width: 34px;
+  }
+  .logoText {
+    font-size: 1.35rem;
+  }
+}
+@media (max-width: 365px) {
+  .headerInner {
+    gap: 6px;
+  }
+  .headerCta {
+    font-size: 14px;
+    padding: 8px 13px;
+  }
+  .logoGroup {
+    gap: 6px;
+  }
+}
+.scrim {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 100dvh;
+  background: #092b2859;
+  border: 0;
+}
+@media (max-width: 850px) {
+  .headerInner {
+    padding: 0 5.5vw;
+  }
+  .header:has(.mobilePanel),
+  .header .mobilePanel {
+    background: var(--background);
+  }
+  .header .mobilePanel {
+    position: relative;
+    max-height: calc(100dvh - var(--header-height));
+    overflow: auto;
+    padding: 0 5.5vw calc(16px + env(safe-area-inset-bottom));
+    border-radius: 0 0 24px 24px;
+  }
+  .mobileLink {
+    font-size: 20px;
+    font-weight: 650;
+    letter-spacing: -0.04em;
+    padding: 15px 0;
+  }
+  .mobilePanel > .mobileLink {
+    display: flex;
+    justify-content: space-between;
+  }
+  .mobilePanel > .mobileLink:after {
+    content: "↗";
+    color: var(--muted);
+  }
+  .mobileRow {
+    gap: 10px;
+    align-items: center;
+    padding-top: 8px;
+  }
+  .mobileRow .mobileRow {
+    padding-top: 0;
+  }
+  .mobilePanel .langItem {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    height: 40px;
+  }
+  .hamburger,
+  .mobileRow button {
+    height: 44px;
+    width: 44px;
+  }
+  .headerCta {
+    display: grid;
+    align-items: center;
+    min-height: 44px;
+    font-size: 14px;
+  }
+  .logoGroup {
+    gap: 7px;
+  }
+}
+@media (max-width: 365px) {
+  .mobileActions {
+    gap: 6px;
+  }
+  .headerCta {
+    padding-inline: 11px;
+  }
+  .logoText {
+    font-size: 20px;
+  }
+}
+@media (max-width: 850px) and (orientation: landscape) {
+  .hamburger {
+    background: var(--background);
   }
 }

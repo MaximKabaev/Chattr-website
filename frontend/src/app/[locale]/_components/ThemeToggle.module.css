@@ -6,10 +6,13 @@
   height: 38px;
   border-radius: 9999px;
   color: var(--foreground);
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: transparent;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
   padding: 0;
 }
 

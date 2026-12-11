@@ -63,3 +63,42 @@
 .emailLink:hover {
   color: var(--green-600);
 }
+
+.main {
+  max-width: 840px;
+}
+.title {
+  font-size: clamp(2rem, 4.2vw, 4rem);
+  letter-spacing: -0.05em;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+.section {
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+.section h2 {
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+}
+.section p {
+  font-size: 1.06rem;
+  line-height: 1.8;
+}
+
+@media (max-width: 680px) {
+  .page {
+    padding: 12px 5.5vw 40px;
+  }
+  .main {
+    padding-top: 0;
+    overflow-wrap: anywhere;
+  }
+  .backLink {
+    min-height: 44px;
+    margin-bottom: 20px;
+  }
+  .title {
+    font-size: clamp(28px, 8vw, 38px);
+  }
+}

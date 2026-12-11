@@ -83,7 +83,9 @@
   border: 1px solid var(--border);
   border-radius: 22px;
   padding: 2rem;
-  transition: border-color 0.2s, transform 0.2s;
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
 }
 
 .planCard:hover {
@@ -97,7 +99,9 @@
     var(--surface) 100%
   );
   border-color: var(--green-500);
-  box-shadow: 0 0 0 1px var(--green-500), 0 18px 40px -20px rgba(92, 184, 57, 0.4);
+  box-shadow:
+    0 0 0 1px var(--green-500),
+    0 18px 40px -20px rgba(92, 184, 57, 0.4);
 }
 
 .planBadge {
@@ -308,5 +312,133 @@
 
   .trustRow {
     gap: 0.5rem 1.25rem;
+  }
+}
+.main {
+  max-width: 1040px;
+}
+.hero {
+  margin: 1vw auto 5vw;
+}
+.title {
+  font-size: clamp(2.4rem, 5vw, 5rem);
+  letter-spacing: -0.06em;
+}
+.subtitle {
+  max-width: 650px;
+  margin: auto;
+}
+.planCard {
+  padding: clamp(24px, 4vw, 55px);
+  border-radius: 32px;
+}
+.planCardPopular {
+  background: #103c32;
+  color: #fff;
+  border-color: transparent;
+  box-shadow: none;
+}
+.planCardPopular :is(.planSub, .per, .currency, .planFootnote) {
+  color: #d0e6d9;
+}
+.planCardPopular .amount {
+  color: #a0ecc2;
+}
+.planBadge {
+  background: #b3edb9;
+  color: #153c2b;
+  padding: 0.5rem 1rem;
+}
+.included {
+  padding: clamp(24px, 4vw, 52px);
+  border-radius: 32px;
+  background: var(--surface);
+}
+@media (max-width: 680px) {
+  .page {
+    padding: 12px 5.5vw 40px;
+  }
+  .main {
+    padding: 0;
+  }
+  .backLink {
+    min-height: 44px;
+    margin-bottom: 16px;
+  }
+  .hero {
+    text-align: left;
+    margin: 0 0 26px;
+  }
+  .eyebrow {
+    margin-bottom: 14px;
+  }
+  .title {
+    font-size: clamp(32px, 9.4vw, 48px);
+    margin-bottom: 12px;
+  }
+  .subtitle {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .plans {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-bottom: 10px;
+  }
+  .planCard {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 12px 6px;
+    border-radius: 22px;
+    padding: 22px 5vw 17px;
+  }
+  .planBadge {
+    left: auto;
+    right: 16px;
+    transform: none;
+    padding: 5px 12px;
+    font-size: 12px;
+  }
+  .planName {
+    font-size: 19px;
+  }
+  .planHead,
+  .planPrice {
+    margin: 0;
+  }
+  .planSub {
+    font-size: 13px;
+  }
+  .amount {
+    font-size: clamp(29px, 8vw, 38px);
+  }
+  .currency {
+    font-size: 17px;
+  }
+  .per {
+    font-size: 13px;
+    margin: 0;
+  }
+  .planFootnote {
+    grid-column: 1/-1;
+    border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+    padding-top: 10px;
+  }
+  .trustRow {
+    align-items: start;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0 0 12px;
+    padding: 20px 5vw;
+  }
+  .included,
+  .note {
+    padding: 20px;
+    border-radius: 22px;
+  }
+  .includedItem {
+    gap: 12px;
+    overflow-wrap: anywhere;
   }
 }
