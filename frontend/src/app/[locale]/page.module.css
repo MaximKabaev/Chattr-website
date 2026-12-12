@@ -669,7 +669,7 @@
     margin-top: -50px;
   }
   .landscape {
-    object-position: 73% 65%;
+    object-position: 86% 65%;
     mask-image: linear-gradient(transparent, #000 34%);
   }
   .scene::after {

@@ -110,30 +110,6 @@
   overflow: hidden;
 }
 
-.heroGlow {
-  position: absolute;
-  width: 680px;
-  height: 680px;
-  top: -20%;
-  left: 50%;
-  transform: translateX(-50%);
-  background: radial-gradient(
-    circle,
-    rgba(92, 184, 57, 0.16) 0%,
-    transparent 65%
-  );
-  pointer-events: none;
-  z-index: 0;
-}
-
-:global(html[data-theme="dark"]) .heroGlow {
-  background: radial-gradient(
-    circle,
-    rgba(92, 184, 57, 0.1) 0%,
-    transparent 65%
-  );
-}
-
 .heroInner {
   position: relative;
   z-index: 1;
@@ -520,15 +496,27 @@
     padding: 0 1.25rem;
   }
 }
-.page::before,
-.heroGlow {
+.page::before {
   display: none;
+}
+.scenery {
+  object-position: center 73%;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    #eff7f9 5%,
+    #eef7fbee 35%,
+    transparent 85%
+  );
 }
 .hero {
   padding: clamp(55px, 7vw, 120px) 6vw;
-  background:
-    linear-gradient(90deg, #eff7f9 5%, #eef7fbee 35%, transparent 85%),
-    url(/alpine.webp) center 62% / cover;
+  background: #eff7f9;
   color: #103c32;
   margin-bottom: 3rem;
 }
@@ -558,9 +546,16 @@
   .hero {
     margin-bottom: 20px;
     padding: 28px 5.5vw clamp(102px, 31vw, 182px);
-    background:
-      linear-gradient(#e9f6fa 40%, transparent 80%),
-      url(/alpine.webp) 76% 68% / cover;
+  }
+  .hero::after {
+    background: linear-gradient(#e9f6fa 40%, transparent 80%);
+  }
+  .hero .scenery + button {
+    left: 5.5vw;
+    right: auto;
+  }
+  .scenery {
+    object-position: 76% 68%;
   }
   .hero .title {
     font-size: clamp(32px, 9.8vw, 48px);

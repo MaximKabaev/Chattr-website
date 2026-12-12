@@ -1,3 +1,4 @@
+import AlpineLoop from "../../_components/AlpineLoop";
 import Link from "next/link";
 import PlatformCard from "./PlatformCard";
 import {
@@ -103,7 +104,7 @@ export default function DownloadBody({ release, android, locale, t }: Props) {
     <div className={styles.page}>
       <main className={styles.main}>
         <section className={styles.hero}>
-          <div className={styles.heroGlow} />
+          <AlpineLoop locale={locale} className={styles.scenery} />
           <div className={styles.heroInner}>
             <h1 className={styles.title}>
               {t.titleBefore} <span className={styles.titleAccent}>{t.titleAccent}</span>

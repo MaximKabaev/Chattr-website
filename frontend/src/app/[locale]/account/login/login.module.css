@@ -9,9 +9,13 @@
 }
 .art {
   border-radius: 32px;
-  background: url(/alpine.webp) 81% center / cover;
+  position: relative;
+  overflow: hidden;
 }
-:global(html[data-theme="dark"]) .art {
+.scenery {
+  object-position: 81% center;
+}
+:global(html[data-theme="dark"]) .scenery {
   filter: brightness(0.84);
 }
 .shell {

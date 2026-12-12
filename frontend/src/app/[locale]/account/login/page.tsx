@@ -1,5 +1,6 @@
 "use client";
 
+import AlpineLoop from "../../_components/AlpineLoop";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -228,7 +229,9 @@ export default function AccountLoginPage() {
           {t.footnoteAfter}
         </p>
       </div>
-      <div className={styles.art} aria-hidden="true" />
+      <div className={styles.art}>
+        <AlpineLoop locale={locale} className={styles.scenery} />
+      </div>
     </main>
   );
 }

@@ -1,3 +1,4 @@
+import AlpineLoop from "./_components/AlpineLoop";
 import Flight from "./_components/Flight";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -225,14 +226,7 @@ export default async function Home({
               </div>
             </div>
             <div className={styles.scene}>
-              <Image
-                src="/alpine.webp"
-                alt=""
-                fill
-                unoptimized
-                priority
-                className={styles.landscape}
-              />
+              <AlpineLoop locale={locale} className={styles.landscape} />
               <div className={styles.messages} aria-hidden="true">
                 <div>
                   {t.preview.msg1}{" "}
