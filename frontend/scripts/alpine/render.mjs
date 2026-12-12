@@ -63,7 +63,7 @@ function trail(t, who) {
   const cross = (who ? 1 : -1) * 26 * scale;
   return {
     x: 1268 + 127 * u - 11 * sin(tau * u * 0.86) + cross,
-    y: 742 - 84 * u + cross * 0.24 + 3 * sin(tau * u),
+    y: 742 - 84 * u + cross * 0.24 + 6 * sin(PI * u),
     scale,
   };
 }
@@ -78,41 +78,47 @@ function limb(a, b, r, s, p) {
 function walker(t, who) {
   const { j, p, b } = outfits[who];
   const { x, y, scale } = trail(t, who);
-  const period = who ? 1.12 : 1.19;
+  const period = who ? 1.04 : 1.1;
   const cycle = t / period + (who ? 0.43 : 0);
   const phase = cycle * tau;
-  const sway = -2.1 * sin(phase),
-    bob = 1.8 * cos(2 * phase + 0.42);
-  const hip = -84 + bob;
+  const bodyScale = scale * (who ? 0.937 : 1);
+  // Transfer weight to the planted foot, rising slightly at midstance.
+  const sway = -1.65 * sin(phase - 0.25);
+  const hip = -84 + 1.55 * cos(2 * phase - 0.5);
   g.save();
   g.translate(x, y);
-  g.scale(scale * (who ? 0.937 : 1), scale * (who ? 0.937 : 1));
+  g.scale(bodyScale, bodyScale);
   const feet = [-1, 1].map((side) => {
     const f = (cycle + (side === 1 ? 0.5 : 0)) % 1;
-    const swing = Math.max(0, (f - 0.59) / 0.41);
-    // Fixed world contact through stance, followed by eased toe-off and heel strike.
-    const step = trail(
-      t + (0.31 - f + swing * swing * (3 - 2 * swing)) * period,
-      who,
-    );
-    const lift = sin(PI * swing) * (15 + 4 * cos(PI * swing));
-    const fx = side * 6 + (step.x - x) / (scale * (who ? 0.937 : 1)),
-      fy = (step.y - y) / (scale * (who ? 0.937 : 1)) - lift;
+    const swing = Math.max(0, (f - 0.58) / 0.42);
+    const reach = swing * swing * (3 - 2 * swing);
+    const step = trail(t + (0.29 - f + reach) * period, who);
+    const bend = sin(PI * swing);
+    const lift = bend * bend * (12 + 4 * cos(PI * swing));
+    // The bend in the path moves the whole figure sideways. Project only
+    // a small part of that motion onto each leg in this rear view.
+    const stride = 2.6 * Math.tanh((step.x - x) / (bodyScale * 3));
+    const fx = side * 9.7 + stride;
+    const fy = (step.y - y) / bodyScale - lift;
     const knee = [
-      side * 8 + sway * 0.45 + (fx - side * 8) * 0.53 + sin(PI * swing) * 6,
-      hip * 0.52 + fy * 0.46 - 4,
+      side * 9.4 + sway * 0.5 + stride * 0.33 + bend * bend * 1.45,
+      hip * 0.53 + fy * 0.3 - 4 - 3 * bend * bend,
     ];
-    return { side, fx, fy, knee, lift, swing, f };
+    return { side, fx, fy, knee, lift, swing };
   });
+  const [left, right] = feet;
+  if (right.fx - left.fx < 14 || right.knee[0] - left.knee[0] < 16) {
+    throw new Error(`Leg clearance lost for walker ${who} at ${t}s`);
+  }
   oval("#47371d47", 19, 2, 37, 5, 0.07);
   oval("#312e2450", 10, 1, 24, 3, 0.07);
   for (const { fx, fy, lift } of feet)
     oval("#2c291e75", fx + 2, fy + lift, 8, 2.2);
-  feet.sort((a, b) => a.swing - b.swing);
+  // Keep the same drawing order through both heel strikes.
   for (const { side, fx, fy, knee, lift, swing } of feet) {
-    const thigh = [side * 8 + sway, hip - 3];
-    limb(thigh, knee, 10.3, 8, p);
-    limb(knee, [fx, fy - 11], 8.3, 5.6, p);
+    const thigh = [side * 8.6 + sway, hip - 3];
+    limb(thigh, knee, 9.6, 7.5, p);
+    limb(knee, [fx, fy - 11], 7.6, 5.6, p);
     const [kx, ky] = knee;
     poly(
       p[2],
@@ -132,7 +138,7 @@ function walker(t, who) {
     box("#866342", -5.2, -10, 4, 6, 1);
     line("#c49150", 1, [-5, -8], [-1, -9], [3, -8]);
     if (lift > 0) {
-      const h = 4 + lift * 0.67;
+      const h = 2 + lift * 0.88;
       box("#372b22", -5.2, -h, 11, h, 3);
       for (let yy = -h + 3; yy < -1; yy += 3)
         line("#96754b", 1, [-3, yy], [0, yy + 1], [3, yy]);
