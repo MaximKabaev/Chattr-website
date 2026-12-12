@@ -57,15 +57,83 @@ const outfits = [
   },
 ];
 function trail(t, who) {
-  const u = t / seconds,
-    scale = 1 / (1 + 0.79 * u);
-  // Project the receding trail and offset each walker across its width.
+  const u = t / seconds;
+  // Perspective shortens successive steps along the diagonal stretch of trail.
+  const scale = 1 / (1 + 0.55 * u);
+  const distance = Math.log1p(0.55 * u) / Math.log1p(0.55);
   const cross = (who ? 1 : -1) * 26 * scale;
   return {
-    x: 1268 + 127 * u - 11 * sin(tau * u * 0.86) + cross,
-    y: 742 - 84 * u + cross * 0.24 + 6 * sin(PI * u),
-    scale,
+    x: 1260 + 102 * distance + cross,
+    y: 736 - 56 * distance + cross * 0.18,
+    scale: scale * (who ? 0.937 : 1),
   };
+}
+
+function footprint(time, who, side) {
+  const ground = trail(time, who);
+  return { ...ground, x: ground.x + side * 11.7 * ground.scale };
+}
+
+// A step is defined by two ground coordinates, independent of the moving hips.
+// Only interpolate between them after the supporting foot has left the ground.
+function footPose(t, who, side, period, offset, body, sway, hip) {
+  const shift = offset + (side === 1 ? 0.5 : 0);
+  const cycle = t / period + shift;
+  const index = Math.floor(cycle);
+  const stance = 0.58;
+  const swing = Math.max(0, (cycle - index - stance) / (1 - stance));
+  const contact = (index - shift + stance / 2) * period;
+  const from = footprint(contact, who, side);
+  const to = footprint(contact + period, who, side);
+  const reach = swing * swing * (3 - 2 * swing);
+  const bend = sin(PI * swing) ** 2;
+  const lift = bend * (12 + 4 * cos(PI * swing));
+  const fx = (from.x + (to.x - from.x) * reach - body.x) / body.scale;
+  const fy = (from.y + (to.y - from.y) * reach - body.y) / body.scale - lift;
+  const bootScale = (from.scale + (to.scale - from.scale) * reach) / body.scale;
+  const knee = [
+    side * 9.6 + sway * 0.55 + (fx - side * 10) * 0.35 + bend * 1.8,
+    hip * 0.53 + fy * 0.3 - 4 - 3 * bend,
+  ];
+  return { side, fx, fy, knee, lift, swing, bootScale, index };
+}
+
+function gait(t, who) {
+  const body = trail(t, who);
+  const period = who ? 1.01 : 1.06;
+  const offset = who ? 0.43 : 0;
+  const phase = (t / period + offset) * tau;
+  const sway = -2.1 * sin(phase - 0.25);
+  const hip = -84 + 1.55 * cos(2 * phase - 0.5);
+  const feet = [-1, 1].map((side) =>
+    footPose(t, who, side, period, offset, body, sway, hip),
+  );
+  return { body, phase, sway, hip, feet };
+}
+
+function checkGait() {
+  const planted = new Map();
+  for (const who of [0, 1]) {
+    for (let frame = 0; frame < seconds * FPS; frame++) {
+      const t = frame / FPS;
+      const { body, feet } = gait(t, who);
+      const [left, right] = feet;
+      if (right.fx - left.fx < 12 || right.knee[0] - left.knee[0] < 15) {
+        throw new Error(`Leg clearance lost for walker ${who} at ${t}s`);
+      }
+      for (const foot of feet) {
+        if (foot.swing > 0) continue;
+        const key = [who, foot.side, foot.index].join(":");
+        const x = body.x + body.scale * foot.fx;
+        const y = body.y + body.scale * foot.fy;
+        const size = body.scale * foot.bootScale;
+        const first = planted.get(key);
+        if (!first) planted.set(key, { x, y, size });
+        else if (Math.hypot(x - first.x, y - first.y, size - first.size) > 1e-6)
+          throw new Error(`Foot moved during stance: ${key} at ${t}s`);
+      }
+    }
+  }
 }
 function limb(a, b, r, s, p) {
   const [x, y] = a,
@@ -77,45 +145,16 @@ function limb(a, b, r, s, p) {
 }
 function walker(t, who) {
   const { j, p, b } = outfits[who];
-  const { x, y, scale } = trail(t, who);
-  const period = who ? 1.04 : 1.1;
-  const cycle = t / period + (who ? 0.43 : 0);
-  const phase = cycle * tau;
-  const bodyScale = scale * (who ? 0.937 : 1);
-  // Transfer weight to the planted foot, rising slightly at midstance.
-  const sway = -1.65 * sin(phase - 0.25);
-  const hip = -84 + 1.55 * cos(2 * phase - 0.5);
+  const { body, phase, sway, hip, feet } = gait(t, who);
   g.save();
-  g.translate(x, y);
-  g.scale(bodyScale, bodyScale);
-  const feet = [-1, 1].map((side) => {
-    const f = (cycle + (side === 1 ? 0.5 : 0)) % 1;
-    const swing = Math.max(0, (f - 0.58) / 0.42);
-    const reach = swing * swing * (3 - 2 * swing);
-    const step = trail(t + (0.29 - f + reach) * period, who);
-    const bend = sin(PI * swing);
-    const lift = bend * bend * (12 + 4 * cos(PI * swing));
-    // The bend in the path moves the whole figure sideways. Project only
-    // a small part of that motion onto each leg in this rear view.
-    const stride = 2.6 * Math.tanh((step.x - x) / (bodyScale * 3));
-    const fx = side * 9.7 + stride;
-    const fy = (step.y - y) / bodyScale - lift;
-    const knee = [
-      side * 9.4 + sway * 0.5 + stride * 0.33 + bend * bend * 1.45,
-      hip * 0.53 + fy * 0.3 - 4 - 3 * bend * bend,
-    ];
-    return { side, fx, fy, knee, lift, swing };
-  });
-  const [left, right] = feet;
-  if (right.fx - left.fx < 14 || right.knee[0] - left.knee[0] < 16) {
-    throw new Error(`Leg clearance lost for walker ${who} at ${t}s`);
-  }
+  g.translate(body.x, body.y);
+  g.scale(body.scale, body.scale);
   oval("#47371d47", 19, 2, 37, 5, 0.07);
   oval("#312e2450", 10, 1, 24, 3, 0.07);
   for (const { fx, fy, lift } of feet)
     oval("#2c291e75", fx + 2, fy + lift, 8, 2.2);
   // Keep the same drawing order through both heel strikes.
-  for (const { side, fx, fy, knee, lift, swing } of feet) {
+  for (const { side, fx, fy, knee, lift, swing, bootScale } of feet) {
     const thigh = [side * 8.6 + sway, hip - 3];
     limb(thigh, knee, 9.6, 7.5, p);
     limb(knee, [fx, fy - 11], 7.6, 5.6, p);
@@ -132,9 +171,10 @@ function walker(t, who) {
     line(p[0], 1.3, [fx - 5, fy - 14], [fx, fy - 16]);
     g.save();
     g.translate(fx, fy);
+    g.scale(bootScale, bootScale);
     g.rotate(0.1 * side - 0.19 * sin(PI * swing));
     box("#4d3826", -5.2, -13, 10.7, 12, 2);
-    box("#271f1c", -5.4, -6, 13.3, 6, 2);
+    box("#271f1c", -5.4, -6, 11.8, 6, 2);
     box("#866342", -5.2, -10, 4, 6, 1);
     line("#c49150", 1, [-5, -8], [-1, -9], [3, -8]);
     if (lift > 0) {
@@ -425,6 +465,7 @@ function frame(bg, n) {
   breeze(t);
 }
 async function main() {
+  checkGait();
   const bg = await loadImage(import.meta.dirname + "/trail.png");
   const ff = spawn(
     process.env.FFMPEG || "ffmpeg",
