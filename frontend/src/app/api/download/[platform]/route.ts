@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getDesktopRelease, type DesktopRelease } from "@/lib/desktopRelease";
 import { getAndroidRelease } from "@/lib/androidRelease";
+import { getMacChatRelease } from "@/lib/macChatRelease";
 import { captureAnonymous } from "@/lib/analytics";
 
 /**
@@ -37,6 +38,19 @@ export async function GET(
       os: "android",
     });
     return NextResponse.redirect(apk.url);
+  }
+
+  if (platform === "mac-chat") {
+    const dmg = await getMacChatRelease();
+    if (!dmg) return fallback;
+    await captureAnonymous("mac_chat_download", {
+      platform,
+      version: dmg.version,
+      build: dmg.build,
+      filename: dmg.filename,
+      os: "macos",
+    });
+    return NextResponse.redirect(dmg.url);
   }
 
   if (!isDesktopKey(platform)) return fallback;

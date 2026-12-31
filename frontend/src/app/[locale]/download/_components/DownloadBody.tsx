@@ -6,6 +6,7 @@ import {
   type DesktopRelease,
 } from "@/lib/desktopRelease";
 import type { AndroidAsset } from "@/lib/androidRelease";
+import type { MacChatAsset } from "@/lib/macChatRelease";
 import {
   APP_STORE_URL,
   PLAY_STORE_URL,
@@ -21,6 +22,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 interface Props {
   release: DesktopRelease | null;
   android: AndroidAsset | null;
+  macChat: MacChatAsset | null;
   locale: Locale;
   t: Dictionary["download"];
 }
@@ -62,7 +64,7 @@ function AndroidGlyph() {
   );
 }
 
-export default function DownloadBody({ release, android, locale, t }: Props) {
+export default function DownloadBody({ release, android, macChat, locale, t }: Props) {
   const intlLocale = locale === "en" ? "en-US" : "ru-RU";
 
   const cardLabels = {
@@ -88,6 +90,8 @@ export default function DownloadBody({ release, android, locale, t }: Props) {
       : null;
 
   const androidSize = android ? formatBytes(android.sizeBytes) : "—";
+  const macChatSize = macChat ? formatBytes(macChat.sizeBytes) : "—";
+  const macChatMeta = versionMeta(macChat);
   const androidMeta = versionMeta(android);
   const winMeta = versionMeta(release?.windows);
   const macArmMeta = versionMeta(release?.macArm64);
@@ -110,6 +114,23 @@ export default function DownloadBody({ release, android, locale, t }: Props) {
               {t.titleBefore} <span className={styles.titleAccent}>{t.titleAccent}</span>
             </h1>
             <p className={styles.tagline}>{t.tagline}</p>
+          </div>
+        </section>
+
+        <section className={styles.platforms} id="mac-chat">
+          <h2 className={styles.sectionTitle}>{t.macChatTitle}</h2>
+          <div className={styles.platformsInner}>
+            <PlatformCard
+              platform="macArm64"
+              recommendFor={["macArm64", "macIntel"]}
+              title={t.macChatCardTitle}
+              subtitle={t.macChatSubtitle}
+              size={macChatSize}
+              versionMeta={macChatMeta}
+              href={macChat ? "/api/download/mac-chat" : null}
+              icon={<MacOSGlyph />}
+              labels={cardLabels}
+            />
           </div>
         </section>
 
@@ -191,6 +212,7 @@ export default function DownloadBody({ release, android, locale, t }: Props) {
                   <strong>macOS</strong>
                 </div>
                 <p>{t.macReq}</p>
+                <p>{t.macChatReq}</p>
               </div>
               <div className={styles.requirementCard}>
                 <div className={styles.requirementHead}>

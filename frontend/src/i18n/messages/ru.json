@@ -336,7 +336,11 @@
     "cardUnavailable": "Недоступно",
     "mobileTitle": "Телефон",
     "desktopTitle": "Компьютер",
-    "apkLabel": "Chattr Connect для Android — APK"
+    "apkLabel": "Chattr Connect для Android — APK",
+    "macChatTitle": "Мессенджер для Mac",
+    "macChatCardTitle": "Chattr для Mac",
+    "macChatSubtitle": "Чаты на компьютере · вход по QR-коду с телефона · Apple Silicon и Intel",
+    "macChatReq": "Chattr для Mac (мессенджер): macOS 14 Sonoma или новее."
   },
   "account": {
     "backLink": "На главную",

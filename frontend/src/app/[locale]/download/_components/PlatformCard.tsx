@@ -24,6 +24,8 @@ interface Props {
   href: string | null;
   icon: React.ReactNode;
   labels: CardLabels;
+  /** Badge for these detected platforms instead of just `platform`. */
+  recommendFor?: Platform[];
 }
 
 export default function PlatformCard({
@@ -35,11 +37,13 @@ export default function PlatformCard({
   href,
   icon,
   labels,
+  recommendFor,
 }: Props) {
   const detected = useDetectedPlatform();
   const available = !!href;
   // Never badge a card the visitor can't actually download.
-  const recommended = detected === platform && available;
+  const recommended =
+    available && (recommendFor ? !!detected && recommendFor.includes(detected) : detected === platform);
 
   return (
     <a
