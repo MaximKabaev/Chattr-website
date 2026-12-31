@@ -543,15 +543,10 @@
   align-items: start;
 }
 
-.groupNote,
-.groupText {
+.groupNote {
   font-size: 0.9rem;
   line-height: 1.5;
   color: var(--muted);
-}
-
-.groupText {
-  color: var(--foreground);
 }
 
 .storeStack {
@@ -572,39 +567,9 @@
   opacity: 0.65;
 }
 
-.storeButtonOutline {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  align-self: flex-start;
-  padding: 0.8rem 1.25rem;
-  border-radius: 48px;
-  border: 1px solid var(--border);
-  background: var(--background);
-  color: var(--foreground);
-  font-size: 0.95rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: border-color 0.15s;
-}
-
-.storeButtonOutline:hover {
-  border-color: var(--foreground);
-}
-
 .group .apkLink {
   margin-top: 0;
   align-self: flex-start;
-}
-
-.crossNote {
-  padding: 0.9rem 1.1rem;
-  border-radius: 16px;
-  background: var(--background);
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--green-500);
-  font-size: 0.92rem;
-  line-height: 1.5;
 }
 
 .group .platformCard {
@@ -954,10 +919,6 @@
   }
   .productLead {
     font-size: 15px;
-  }
-  .storeButtonOutline {
-    align-self: stretch;
-    justify-content: flex-start;
   }
   .storeStack .storeButton::after {
     content: none;

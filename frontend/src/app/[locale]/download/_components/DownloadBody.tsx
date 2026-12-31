@@ -202,7 +202,6 @@ export default function DownloadBody({
             <p className={styles.groupNote}>{t.chattrNoWindows}</p>
           </div>
         </div>
-        <p className={styles.crossNote}>{t.chattrVpnNote}</p>
       </div>
     </section>
   );
@@ -271,11 +270,13 @@ export default function DownloadBody({
           </div>
           <div className={styles.group}>
             <h3 className={styles.groupTitle}>{t.groupIphone}</h3>
-            <p className={styles.groupText}>{t.connectIphoneText}</p>
-            <a href={APP_STORE_URL} className={styles.storeButtonOutline}>
-              <AppleGlyph />
-              <span>{t.connectIphoneButton}</span>
-            </a>
+            <div className={styles.storeStack}>
+              <a href={APP_STORE_URL} className={styles.storeButton}>
+                <AppleGlyph />
+                <span>App Store</span>
+                <span className={styles.storeHint}>iPhone, iPad</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
