@@ -4,6 +4,10 @@ export const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=app.arcchat.chattr";
 export const APPGALLERY_URL = "https://appgallery.huawei.com/app/C118235051";
 
+/** Chattr Connect (the VPN app) on Google Play. On iPhone the VPN lives inside Chattr. */
+export const CONNECT_PLAY_URL =
+  "https://play.google.com/store/apps/details?id=app.arcchat.connect";
+
 export function AppleGlyph({ size = 20 }: { size?: number }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" width={size} height={size} aria-hidden="true">

@@ -1,5 +1,6 @@
 import AlpineLoop from "../../_components/AlpineLoop";
 import Link from "next/link";
+import Image from "next/image";
 import PlatformCard from "./PlatformCard";
 import {
   formatBytes,
@@ -10,6 +11,7 @@ import type { MacChatAsset } from "@/lib/macChatRelease";
 import {
   APP_STORE_URL,
   PLAY_STORE_URL,
+  CONNECT_PLAY_URL,
   APPGALLERY_URL,
   MacOSGlyph,
   PlayGlyph,
@@ -25,7 +27,11 @@ interface Props {
   macChat: MacChatAsset | null;
   locale: Locale;
   t: Dictionary["download"];
+  /** Which product leads the page: Connect for the VPN's platform links. */
+  focus?: Product;
 }
+
+type Product = "chattr" | "connect";
 
 function formatDate(iso: string | null, intlLocale: string): string {
   if (!iso) return "";
@@ -64,7 +70,14 @@ function AndroidGlyph() {
   );
 }
 
-export default function DownloadBody({ release, android, macChat, locale, t }: Props) {
+export default function DownloadBody({
+  release,
+  android,
+  macChat,
+  locale,
+  t,
+  focus = "chattr",
+}: Props) {
   const intlLocale = locale === "en" ? "en-US" : "ru-RU";
 
   const cardLabels = {
@@ -104,25 +117,80 @@ export default function DownloadBody({ release, android, macChat, locale, t }: P
     asset: { url: string } | undefined | null,
   ) => (asset ? `/api/download/${platform}` : null);
 
-  return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <section className={styles.hero}>
-          <AlpineLoop locale={locale} className={styles.scenery} />
-          <div className={styles.heroInner}>
-            <h1 className={styles.title}>
-              {t.titleBefore} <span className={styles.titleAccent}>{t.titleAccent}</span>
-            </h1>
-            <p className={styles.tagline}>{t.tagline}</p>
-          </div>
-        </section>
+  const products = {
+    chattr: {
+      id: "chattr",
+      icon: "/chattr-icon.png",
+      name: t.chattrName,
+      tag: t.chattrTag,
+      tagClass: styles.tagChattr,
+      pickerText: t.chattrPickerText,
+      platforms: t.chattrPlatforms,
+    },
+    connect: {
+      id: "connect",
+      icon: "/connect-icon.png",
+      name: t.connectName,
+      tag: t.connectTag,
+      tagClass: styles.tagConnect,
+      pickerText: t.connectPickerText,
+      platforms: t.connectPlatforms,
+    },
+  } as const;
+  const order: Product[] =
+    focus === "connect" ? ["connect", "chattr"] : ["chattr", "connect"];
 
-        <section className={styles.platforms} id="mac-chat">
-          <h2 className={styles.sectionTitle}>{t.macChatTitle}</h2>
-          <div className={styles.platformsInner}>
+  const productHeader = (key: Product, lead: string) => {
+    const p = products[key];
+    return (
+      <header className={styles.productHeader}>
+        <Image
+          className={styles.productIcon}
+          src={p.icon}
+          alt=""
+          width={64}
+          height={64}
+        />
+        <div className={styles.productHeading}>
+          <div className={styles.productNameRow}>
+            <h2 className={styles.productName}>{p.name}</h2>
+            <span className={`${styles.productTag} ${p.tagClass}`}>{p.tag}</span>
+          </div>
+          <p className={styles.productLead}>{lead}</p>
+        </div>
+      </header>
+    );
+  };
+
+  const chattrSection = (
+    <section className={styles.product} id="chattr" key="chattr">
+      <div className={styles.productInner}>
+        {productHeader("chattr", t.chattrLead)}
+        <div className={styles.groupGrid}>
+          <div className={styles.group}>
+            <h3 className={styles.groupTitle}>{t.groupPhone}</h3>
+            <div className={styles.storeStack}>
+              <a href={APP_STORE_URL} className={styles.storeButton}>
+                <AppleGlyph />
+                <span>App Store</span>
+                <span className={styles.storeHint}>iPhone, iPad</span>
+              </a>
+              <a href={PLAY_STORE_URL} className={styles.storeButton}>
+                <PlayGlyph />
+                <span>Google Play</span>
+                <span className={styles.storeHint}>Android</span>
+              </a>
+              <a href={APPGALLERY_URL} className={styles.storeButton}>
+                <AppGalleryGlyph />
+                <span>AppGallery</span>
+                <span className={styles.storeHint}>Huawei</span>
+              </a>
+            </div>
+          </div>
+          <div className={styles.group} id="mac-chat">
+            <h3 className={styles.groupTitle}>{t.groupComputer}</h3>
             <PlatformCard
               platform="macArm64"
-              recommendFor={["macArm64", "macIntel"]}
               title={t.macChatCardTitle}
               subtitle={t.macChatSubtitle}
               size={macChatSize}
@@ -131,11 +199,20 @@ export default function DownloadBody({ release, android, macChat, locale, t }: P
               icon={<MacOSGlyph />}
               labels={cardLabels}
             />
+            <p className={styles.groupNote}>{t.chattrNoWindows}</p>
           </div>
-        </section>
+        </div>
+        <p className={styles.crossNote}>{t.chattrVpnNote}</p>
+      </div>
+    </section>
+  );
 
-        <section className={styles.platforms}>
-          <h2 className={styles.sectionTitle}>{t.desktopTitle}</h2>
+  const connectSection = (
+    <section className={styles.product} id="connect" key="connect">
+      <div className={styles.productInner}>
+        {productHeader("connect", t.connectLead)}
+        <div className={styles.group}>
+          <h3 className={styles.groupTitle}>{t.groupComputer}</h3>
           <div className={styles.platformsInner}>
             <PlatformCard
               platform="macArm64"
@@ -168,30 +245,22 @@ export default function DownloadBody({ release, android, macChat, locale, t }: P
               labels={cardLabels}
             />
           </div>
-        </section>
-
-        <section className={styles.mobile}>
-          <div className={styles.sectionInner}>
-            <h2 className={styles.sectionTitle}>{t.mobileTitle}</h2>
-            <div className={styles.storeRow}>
-              <a href={APP_STORE_URL} className={styles.storeButton}>
-                <AppleGlyph />
-                <span>App Store</span>
-              </a>
-              <a href={PLAY_STORE_URL} className={styles.storeButton}>
+        </div>
+        <div className={styles.groupGrid}>
+          <div className={styles.group}>
+            <h3 className={styles.groupTitle}>{t.groupAndroid}</h3>
+            <div className={styles.storeStack}>
+              <a href={CONNECT_PLAY_URL} className={styles.storeButton}>
                 <PlayGlyph />
                 <span>Google Play</span>
-              </a>
-              <a href={APPGALLERY_URL} className={styles.storeButton}>
-                <AppGalleryGlyph />
-                <span>AppGallery</span>
+                <span className={styles.storeHint}>Chattr Connect</span>
               </a>
             </div>
             {android && (
               <a href="/api/download/android" className={styles.apkLink}>
                 <AndroidGlyph />
                 <span>
-                  {t.apkLabel}
+                  {t.connectApkLabel}
                   <span className={styles.apkMeta}>
                     {" · "}
                     {androidMeta} · {androidSize}
@@ -200,7 +269,66 @@ export default function DownloadBody({ release, android, macChat, locale, t }: P
               </a>
             )}
           </div>
+          <div className={styles.group}>
+            <h3 className={styles.groupTitle}>{t.groupIphone}</h3>
+            <p className={styles.groupText}>{t.connectIphoneText}</p>
+            <a href={APP_STORE_URL} className={styles.storeButtonOutline}>
+              <AppleGlyph />
+              <span>{t.connectIphoneButton}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+
+  const sections = { chattr: chattrSection, connect: connectSection };
+
+  return (
+    <div className={styles.page}>
+      <main className={styles.main}>
+        <section className={styles.hero}>
+          <AlpineLoop locale={locale} className={styles.scenery} />
+          <div className={styles.heroInner}>
+            <h1 className={styles.title}>
+              {t.titleBefore} <span className={styles.titleAccent}>{t.titleAccent}</span>
+            </h1>
+            <p className={styles.tagline}>{t.tagline}</p>
+          </div>
         </section>
+
+        <nav className={styles.picker} aria-label={t.pickerLabel}>
+          <div className={styles.pickerInner}>
+            {order.map((key) => {
+              const p = products[key];
+              return (
+                <a key={key} href={`#${p.id}`} className={styles.pickerCard}>
+                  <Image
+                    className={styles.pickerIcon}
+                    src={p.icon}
+                    alt=""
+                    width={56}
+                    height={56}
+                    priority
+                  />
+                  <div className={styles.pickerText}>
+                    <div className={styles.productNameRow}>
+                      <span className={styles.pickerName}>{p.name}</span>
+                      <span className={`${styles.productTag} ${p.tagClass}`}>{p.tag}</span>
+                    </div>
+                    <p className={styles.pickerDesc}>{p.pickerText}</p>
+                    <p className={styles.pickerPlatforms}>{p.platforms}</p>
+                  </div>
+                  <span className={styles.pickerArrow} aria-hidden="true">
+                    ↓
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+        </nav>
+
+        {order.map((key) => sections[key])}
 
         <section className={styles.requirements}>
           <div className={styles.requirementsInner}>
@@ -208,17 +336,18 @@ export default function DownloadBody({ release, android, macChat, locale, t }: P
             <div className={styles.requirementsGrid}>
               <div className={styles.requirementCard}>
                 <div className={styles.requirementHead}>
-                  <MacOSGlyph />
-                  <strong>macOS</strong>
+                  <Image src="/chattr-icon.png" alt="" width={24} height={24} className={styles.requirementIcon} />
+                  <strong>{t.reqChattrTitle}</strong>
                 </div>
-                <p>{t.macReq}</p>
-                <p>{t.macChatReq}</p>
+                <p>{t.reqChattrMac}</p>
+                <p>{t.reqChattrPhone}</p>
               </div>
               <div className={styles.requirementCard}>
                 <div className={styles.requirementHead}>
-                  <WindowsGlyph />
-                  <strong>Windows</strong>
+                  <Image src="/connect-icon.png" alt="" width={24} height={24} className={styles.requirementIcon} />
+                  <strong>{t.reqConnectTitle}</strong>
                 </div>
+                <p>{t.macReq}</p>
                 <p>{t.windowsReq}</p>
               </div>
             </div>

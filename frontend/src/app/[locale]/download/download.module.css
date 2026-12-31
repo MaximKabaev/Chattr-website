@@ -368,6 +368,255 @@
   color: var(--green-500);
 }
 
+/* ===== Product picker (top of page) ===== */
+.picker {
+  padding: 0 2rem 1rem;
+}
+
+.pickerInner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.pickerCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+  padding: 1.4rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  background: var(--background);
+  color: var(--foreground);
+  text-decoration: none;
+  transition:
+    transform 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.pickerCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--green-500);
+  box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.2);
+}
+
+.pickerIcon,
+.productIcon,
+.requirementIcon {
+  flex-shrink: 0;
+  border-radius: 22%;
+  border: 1px solid var(--border);
+  background: #fff;
+}
+
+.pickerText {
+  flex: 1;
+  min-width: 0;
+}
+
+.pickerName {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.pickerDesc {
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.pickerPlatforms {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.pickerArrow {
+  align-self: center;
+  font-size: 1.25rem;
+  color: var(--muted);
+}
+
+/* ===== Product sections ===== */
+.product {
+  padding: 1.25rem 2rem;
+}
+
+.productInner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 32px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.productHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.productHeading {
+  flex: 1;
+  min-width: 0;
+}
+
+.productNameRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.productName {
+  font-size: 2rem;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.productTag {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.tagChattr {
+  background: #e3f3e6;
+  color: #1f6b35;
+}
+
+.tagConnect {
+  background: #e2ecfb;
+  color: #1d4f91;
+}
+
+:global(html[data-theme="dark"]) .tagChattr {
+  background: rgba(92, 184, 57, 0.18);
+  color: #9fdc86;
+}
+
+:global(html[data-theme="dark"]) .tagConnect {
+  background: rgba(96, 150, 230, 0.2);
+  color: #a9c8f5;
+}
+
+.productLead {
+  margin-top: 0.6rem;
+  max-width: 680px;
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.groupTitle {
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.groupGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.groupNote,
+.groupText {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.groupText {
+  color: var(--foreground);
+}
+
+.storeStack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.storeStack .storeButton {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.storeHint {
+  margin-left: auto;
+  font-size: 0.82rem;
+  font-weight: 500;
+  opacity: 0.65;
+}
+
+.storeButtonOutline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  align-self: flex-start;
+  padding: 0.8rem 1.25rem;
+  border-radius: 48px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+
+.storeButtonOutline:hover {
+  border-color: var(--foreground);
+}
+
+.group .apkLink {
+  margin-top: 0;
+  align-self: flex-start;
+}
+
+.crossNote {
+  padding: 0.9rem 1.1rem;
+  border-radius: 16px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--green-500);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.group .platformCard {
+  min-height: 0;
+}
+
+.group .platformsInner {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
 /* ===== Requirements ===== */
 .requirements {
   padding: 3rem 2rem 5rem;
@@ -411,6 +660,10 @@
 .requirementHead strong {
   font-size: 1rem;
   font-weight: 600;
+}
+
+.requirementCard p + p {
+  margin-top: 0.4rem;
 }
 
 .requirementCard p {
@@ -656,5 +909,61 @@
     display: flex;
     align-items: center;
     min-height: 44px;
+  }
+
+  .picker,
+  .product {
+    padding-inline: 5.5vw;
+  }
+  .pickerInner,
+  .groupGrid {
+    grid-template-columns: 1fr;
+  }
+  .pickerInner {
+    gap: 10px;
+  }
+  .pickerCard {
+    padding: 14px 16px;
+    gap: 14px;
+    border-radius: 20px;
+  }
+  .pickerIcon {
+    width: 44px;
+    height: 44px;
+  }
+  .pickerName {
+    font-size: 18px;
+  }
+  .pickerDesc {
+    font-size: 14px;
+  }
+  .productInner {
+    padding: 20px 16px;
+    border-radius: 24px;
+    gap: 22px;
+  }
+  .productHeader {
+    gap: 14px;
+  }
+  .productIcon {
+    width: 48px;
+    height: 48px;
+  }
+  .productName {
+    font-size: 26px;
+  }
+  .productLead {
+    font-size: 15px;
+  }
+  .storeButtonOutline {
+    align-self: stretch;
+    justify-content: flex-start;
+  }
+  .storeStack .storeButton::after {
+    content: none;
+  }
+  .group .apkLink {
+    background: var(--background);
+    border: 1px solid var(--border);
   }
 }

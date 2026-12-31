@@ -62,6 +62,7 @@ export default async function PlatformDownloadPage({
       macChat={macChat}
       locale={locale}
       t={dict.download}
+      focus={platform === "mac-chat" ? "chattr" : "connect"}
     />
   );
 }
