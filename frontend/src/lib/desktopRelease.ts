@@ -1,4 +1,5 @@
 import { parse } from "yaml";
+import { feedFetchOptions } from "./feedCache";
 
 /**
  * Where the electron-updater feed lives. nginx on the VPS serves this
@@ -43,11 +44,12 @@ interface ElectronYml {
 }
 
 async function fetchYml(
-  name: "latest.yml" | "latest-mac.yml"
+  name: "latest.yml" | "latest-mac.yml",
+  fresh: boolean,
 ): Promise<ElectronYml | null> {
   try {
     const res = await fetch(`${DESKTOP_FEED_URL}/${name}`, {
-      next: { revalidate: 300 },
+      ...feedFetchOptions(fresh),
       headers: { Accept: "text/yaml, text/plain, */*" },
     });
     if (!res.ok) return null;
@@ -75,10 +77,10 @@ function pickAsset(
   };
 }
 
-export async function getDesktopRelease(): Promise<DesktopRelease | null> {
+export async function getDesktopRelease(fresh = false): Promise<DesktopRelease | null> {
   const [win, mac] = await Promise.all([
-    fetchYml("latest.yml"),
-    fetchYml("latest-mac.yml"),
+    fetchYml("latest.yml", fresh),
+    fetchYml("latest-mac.yml", fresh),
   ]);
   if (!win && !mac) return null;
 

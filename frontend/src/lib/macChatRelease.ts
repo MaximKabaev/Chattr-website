@@ -11,6 +11,8 @@
  *
  * The app's force-update screen links to /download/mac-chat.
  */
+
+import { feedFetchOptions } from "./feedCache";
 export const MAC_CHAT_FEED_URL =
   process.env.NEXT_PUBLIC_MAC_CHAT_FEED_URL || "https://chattr-app.com/mac-chat";
 
@@ -35,10 +37,10 @@ interface MacChatManifest {
   releasedAt?: string;
 }
 
-export async function getMacChatRelease(): Promise<MacChatAsset | null> {
+export async function getMacChatRelease(fresh = false): Promise<MacChatAsset | null> {
   try {
     const res = await fetch(`${MAC_CHAT_FEED_URL}/latest.json`, {
-      next: { revalidate: 300 },
+      ...feedFetchOptions(fresh),
       headers: { Accept: "application/json" },
     });
     if (!res.ok) return null;

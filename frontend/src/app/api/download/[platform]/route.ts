@@ -28,7 +28,7 @@ export async function GET(
   const fallback = NextResponse.redirect(new URL("/download", origin));
 
   if (platform === "android") {
-    const apk = await getAndroidRelease();
+    const apk = await getAndroidRelease(true);
     if (!apk) return fallback;
     await captureAnonymous("android_apk_download", {
       platform,
@@ -41,7 +41,7 @@ export async function GET(
   }
 
   if (platform === "mac-chat") {
-    const dmg = await getMacChatRelease();
+    const dmg = await getMacChatRelease(true);
     if (!dmg) return fallback;
     await captureAnonymous("mac_chat_download", {
       platform,
@@ -55,7 +55,7 @@ export async function GET(
 
   if (!isDesktopKey(platform)) return fallback;
 
-  const release = await getDesktopRelease();
+  const release = await getDesktopRelease(true);
   const asset = release?.[platform] ?? null;
 
   // Feed unreachable or this platform not built yet — send the user back to the

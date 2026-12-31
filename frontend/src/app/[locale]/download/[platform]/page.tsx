@@ -8,7 +8,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { defaultLocale, isLocale, localizedPath } from "@/i18n/config";
 import { alternatesFor } from "@/lib/seo";
 
-export const revalidate = 300;
+export const revalidate = 60;
 
 // "mac-chat" is the native Mac messenger; its force-update screen links here.
 const VALID = new Set(["windows", "macos", "android", "mac-chat"]);

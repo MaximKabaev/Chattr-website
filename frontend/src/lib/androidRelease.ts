@@ -8,6 +8,8 @@
  *   { "version": "1.0.7", "versionCode": 11, "filename": "Chattr-Connect-1.0.7.apk",
  *     "size": 143048591, "sha256": "…", "releasedAt": "2026-11-30T…Z" }
  */
+
+import { feedFetchOptions } from "./feedCache";
 export const ANDROID_FEED_URL =
   process.env.NEXT_PUBLIC_ANDROID_FEED_URL || "https://chattr-app.com/android";
 
@@ -30,10 +32,10 @@ interface AndroidManifest {
   releasedAt?: string;
 }
 
-export async function getAndroidRelease(): Promise<AndroidAsset | null> {
+export async function getAndroidRelease(fresh = false): Promise<AndroidAsset | null> {
   try {
     const res = await fetch(`${ANDROID_FEED_URL}/latest.json`, {
-      next: { revalidate: 300 },
+      ...feedFetchOptions(fresh),
       headers: { Accept: "application/json" },
     });
     if (!res.ok) return null;
