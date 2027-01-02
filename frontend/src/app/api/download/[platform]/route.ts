@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getDesktopRelease, type DesktopRelease } from "@/lib/desktopRelease";
 import { getAndroidRelease } from "@/lib/androidRelease";
 import { getMacChatRelease } from "@/lib/macChatRelease";
+import { getWinChatRelease } from "@/lib/winChatRelease";
 import { captureAnonymous } from "@/lib/analytics";
 
 /**
@@ -51,6 +52,18 @@ export async function GET(
       os: "macos",
     });
     return NextResponse.redirect(dmg.url);
+  }
+
+  if (platform === "windows-chat") {
+    const exe = await getWinChatRelease(true);
+    if (!exe) return fallback;
+    await captureAnonymous("windows_chat_download", {
+      platform,
+      version: exe.version,
+      filename: exe.filename,
+      os: "windows",
+    });
+    return NextResponse.redirect(exe.url);
   }
 
   if (!isDesktopKey(platform)) return fallback;

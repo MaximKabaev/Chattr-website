@@ -4,19 +4,21 @@ import DownloadBody from "../_components/DownloadBody";
 import { getDesktopRelease } from "@/lib/desktopRelease";
 import { getAndroidRelease } from "@/lib/androidRelease";
 import { getMacChatRelease } from "@/lib/macChatRelease";
+import { getWinChatRelease } from "@/lib/winChatRelease";
 import { getDictionary } from "@/i18n/dictionaries";
 import { defaultLocale, isLocale, localizedPath } from "@/i18n/config";
 import { alternatesFor } from "@/lib/seo";
 
 export const revalidate = 60;
 
-// "mac-chat" is the native Mac messenger; its force-update screen links here.
-const VALID = new Set(["windows", "macos", "android", "mac-chat"]);
+// "mac-chat" and "windows-chat" are the messengers; their force-update screens link here.
+const VALID = new Set(["windows", "macos", "android", "mac-chat", "windows-chat"]);
 const LABELS: Record<string, string> = {
   windows: "Windows",
   macos: "macOS",
   android: "Android",
   "mac-chat": "Mac",
+  "windows-chat": "Windows",
 };
 
 interface Params {
@@ -50,19 +52,21 @@ export default async function PlatformDownloadPage({
   if (!VALID.has(platform)) redirect(localizedPath(locale, "/download"));
 
   const dict = getDictionary(locale);
-  const [release, android, macChat] = await Promise.all([
+  const [release, android, macChat, winChat] = await Promise.all([
     getDesktopRelease(),
     getAndroidRelease(),
     getMacChatRelease(),
+    getWinChatRelease(),
   ]);
   return (
     <DownloadBody
       release={release}
       android={android}
       macChat={macChat}
+      winChat={winChat}
       locale={locale}
       t={dict.download}
-      focus={platform === "mac-chat" ? "chattr" : "connect"}
+      focus={platform === "mac-chat" || platform === "windows-chat" ? "chattr" : "connect"}
     />
   );
 }

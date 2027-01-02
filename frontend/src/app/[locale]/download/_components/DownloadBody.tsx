@@ -8,6 +8,7 @@ import {
 } from "@/lib/desktopRelease";
 import type { AndroidAsset } from "@/lib/androidRelease";
 import type { MacChatAsset } from "@/lib/macChatRelease";
+import type { WinChatAsset } from "@/lib/winChatRelease";
 import {
   APP_STORE_URL,
   PLAY_STORE_URL,
@@ -25,6 +26,7 @@ interface Props {
   release: DesktopRelease | null;
   android: AndroidAsset | null;
   macChat: MacChatAsset | null;
+  winChat?: WinChatAsset | null;
   locale: Locale;
   t: Dictionary["download"];
   /** Which product leads the page: Connect for the VPN's platform links. */
@@ -74,6 +76,7 @@ export default function DownloadBody({
   release,
   android,
   macChat,
+  winChat = null,
   locale,
   t,
   focus = "chattr",
@@ -105,6 +108,8 @@ export default function DownloadBody({
   const androidSize = android ? formatBytes(android.sizeBytes) : "—";
   const macChatSize = macChat ? formatBytes(macChat.sizeBytes) : "—";
   const macChatMeta = versionMeta(macChat);
+  const winChatSize = winChat ? formatBytes(winChat.sizeBytes) : "—";
+  const winChatMeta = versionMeta(winChat);
   const androidMeta = versionMeta(android);
   const winMeta = versionMeta(release?.windows);
   const macArmMeta = versionMeta(release?.macArm64);
@@ -199,7 +204,21 @@ export default function DownloadBody({
               icon={<MacOSGlyph />}
               labels={cardLabels}
             />
-            <p className={styles.groupNote}>{t.chattrNoWindows}</p>
+            <div id="windows-chat">
+              <PlatformCard
+                platform="windows"
+                title={t.winChatCardTitle}
+                subtitle={t.winChatSubtitle}
+                size={winChatSize}
+                versionMeta={winChatMeta}
+                href={winChat ? "/api/download/windows-chat" : null}
+                icon={<WindowsGlyph />}
+                labels={cardLabels}
+              />
+            </div>
+            <p className={styles.groupNote}>
+              {winChat ? t.winChatSmartScreen : t.chattrNoWindows}
+            </p>
           </div>
         </div>
       </div>
